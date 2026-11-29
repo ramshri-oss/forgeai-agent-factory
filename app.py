@@ -171,16 +171,17 @@ with tab_chat:
         agent_def = load_agent_definition(chat_run)
         st.caption(f"Loaded `{agent_def.name}` (v{agent_def.version}) | Tools: {agent_def.tools or ['none']}")
 
-        if "chat_history" not in st.session_state:
-            st.session_state.chat_history = []
+        if "chat_histories" not in st.session_state:
+            st.session_state.chat_histories = {}
+        history = st.session_state.chat_histories.setdefault(chat_run.name, [])
 
-        for msg in st.session_state.chat_history:
+        for msg in history:
             with st.chat_message(msg["role"]):
                 st.write(msg["content"])
 
         prompt_q = st.chat_input("Ask the generated agent a question...")
         if prompt_q:
-            st.session_state.chat_history.append({"role": "user", "content": prompt_q})
+            history.append({"role": "user", "content": prompt_q})
             with st.chat_message("user"):
                 st.write(prompt_q)
             with st.chat_message("assistant"):
@@ -188,7 +189,7 @@ with tab_chat:
                     cfg = _make_config()
                     llm = OpenAICompatibleClient(cfg)
                     runner = AgentRunner(agent_def, llm)
-                    res = runner.ask(prompt_q, history=st.session_state.chat_history[:-1])
+                    res = runner.ask(prompt_q, history=history[:-1])
                     st.write(res.answer)
                     if show_trace:
                         with st.expander("Evidence & Tool Trace"):
@@ -199,7 +200,7 @@ with tab_chat:
                                 st.write("**Tool Calls:**")
                                 for tc in res.tool_calls:
                                     st.code(f"{tc.tool_name}({tc.arguments}) -> {tc.output}")
-                    st.session_state.chat_history.append({"role": "assistant", "content": res.answer})
+                    history.append({"role": "assistant", "content": res.answer})
                 except Exception as exc:
                     st.error(str(exc))
 

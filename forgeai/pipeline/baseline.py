@@ -12,7 +12,7 @@ from forgeai.ingestion.loader import inspect_documents
 from forgeai.llm import LLMClientProtocol
 from forgeai.pipeline.judge import evaluate_case
 from forgeai.pipeline.optimizer import compute_iteration_metrics
-from forgeai.runtime.runner import AgentRunner, load_agent_definition
+from forgeai.runtime.runner import AgentRunner, _resolve_docs_dir, load_agent_definition
 from forgeai.schemas import EvalCase, JudgeVerdict
 
 
@@ -36,7 +36,7 @@ def compare_factory_vs_baseline(
         for c in json.loads((f_dir / "eval_set.json").read_text(encoding="utf-8"))
     ]
 
-    docs_path = Path(factory_def.docs_dir)
+    docs_path = _resolve_docs_dir(factory_def.docs_dir)
     valid_files = {d.filename for d in inspect_documents(docs_path).documents}
     rng = random.Random(config.seed)
 

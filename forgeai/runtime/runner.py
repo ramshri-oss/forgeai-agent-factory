@@ -65,6 +65,20 @@ def _parse_text_tool_call(content: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+def _resolve_docs_dir(raw_path: str) -> Path:
+    """Resolve docs_dir across Windows/Linux (e.g. committed runs/ loaded on Streamlit Cloud)."""
+    p = Path(raw_path)
+    if p.exists():
+        return p
+    norm = raw_path.replace("\\", "/")
+    if "/demos/" in norm:
+        rel = "demos/" + norm.split("/demos/", 1)[1]
+        cand = Path(__file__).resolve().parent.parent.parent / rel
+        if cand.exists():
+            return cand
+    return p
+
+
 class AgentRunner:
     """Executes any produced AgentDefinition with RAG + allowlisted tools + output contract."""
 
@@ -79,7 +93,7 @@ class AgentRunner:
     ) -> None:
         self.agent_def = agent_def
         self.llm = llm
-        self.docs_dir = Path(docs_dir_override or agent_def.docs_dir)
+        self.docs_dir = _resolve_docs_dir(str(docs_dir_override or agent_def.docs_dir))
         self.retriever = HybridRetriever(
             self.docs_dir,
             config=agent_def.retrieval_config,
