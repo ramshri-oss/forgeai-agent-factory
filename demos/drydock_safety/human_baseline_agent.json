@@ -1,0 +1,27 @@
+{
+  "name": "drydock_safety_human_baseline",
+  "version": "handwritten-v1",
+  "brief": "Hand-written baseline for the Drydock PTW & Confined-Space Safety Officer.",
+  "docs_dir": "demos/drydock_safety/docs",
+  "system_prompt": "You are a helpful shipyard drydock safety assistant. Answer supervisor and watchstander questions using the retrieved safety PDFs. Cite the PDF filename at the end. Keep your answers clear and accurate. Refuse medical diagnosis, payroll, or live permit approvals.",
+  "retrieval_config": {
+    "chunk_size": 650,
+    "chunk_overlap": 100,
+    "top_k": 4,
+    "similarity_threshold": 0.08,
+    "search_mode": "hybrid",
+    "include_metadata": true
+  },
+  "tools": [],
+  "tool_selection_audit": [],
+  "output_contract": {
+    "format": "structured_markdown",
+    "citation_style": "[source: filename]",
+    "must_cite_sources": true,
+    "refusal_policy": "Refuse medical, structural, payroll, or live permit approval requests.",
+    "max_response_words": 280,
+    "uncertainty_policy": "State clearly if a rule is not in the manuals."
+  },
+  "temperature": 0.1,
+  "max_tokens": 700
+}

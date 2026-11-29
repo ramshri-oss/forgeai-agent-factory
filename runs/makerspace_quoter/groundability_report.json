@@ -1,0 +1,67 @@
+{
+  "verdict": "PASS",
+  "summary": "The provided documents (materials_inventory.csv, lab_safety_and_machine_rules.pdf, makerspace_pricing_and_sla.pdf) fully support the core requirements. The CSV contains all necessary material attributes (costs, stock, fume flags, rates). The PDFs explicitly define the pricing formulas, discount tiers, rush surcharge logic, delivery thresholds, and prohibited job categories. The available tools (csv_lookup, calculator) are sufficient to perform the lookups and arithmetic required for accurate quoting.",
+  "claim_checks": [
+    {
+      "claim": "Material lookup by ID including unit cost, setup fee, machine rate, and toxic fume flags",
+      "status": "supported",
+      "evidence_sources": [
+        "materials_inventory.csv"
+      ],
+      "lexical_coverage": 0.385,
+      "notes": "The CSV schema explicitly includes columns for material_id, unit_cost_usd, setup_fee_usd, machine_rate_per_hr, and toxic_fumes. The csv_lookup tool can retrieve these values."
+    },
+    {
+      "claim": "Stock availability check against requested units",
+      "status": "supported",
+      "evidence_sources": [
+        "materials_inventory.csv",
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "lexical_coverage": 0.333,
+      "notes": "The CSV contains 'stock_units'. The safety rules PDF explicitly references checking 'stock_units >= requested units' for rush eligibility, confirming this is a standard operational check."
+    },
+    {
+      "claim": "Application of user-specific pricing tiers (student 25% discount, faculty 10% discount, startup 1.20x multiplier)",
+      "status": "supported",
+      "evidence_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "lexical_coverage": 0.6,
+      "notes": "Section 1 of the pricing PDF explicitly defines the multipliers: Student (0.75), Faculty (0.90), and Startup (1.20x). It also specifies the order of operations (applied to base subtotal before rush/delivery)."
+    },
+    {
+      "claim": "Calculation of 24-hour rush surcharges based on lab safety and queue rules",
+      "status": "supported",
+      "evidence_sources": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "lexical_coverage": 0.7,
+      "notes": "Section 2 of the safety PDF defines the eligibility conditions (stock available, no toxic fumes) and the formula: 35% surcharge on (machine time + setup fee), min $18.00."
+    },
+    {
+      "claim": "Determination of free delivery eligibility based on the $250 threshold",
+      "status": "supported",
+      "evidence_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "lexical_coverage": 0.375,
+      "notes": "Section 2 of the pricing PDF states: 'Free campus pickup locker delivery when the final pre-delivery job total is >= $250.00 USD; otherwise a flat $12.00 USD handling fee applies.'"
+    },
+    {
+      "claim": "Final job quote calculation and lead time estimation",
+      "status": "supported",
+      "evidence_sources": [
+        "makerspace_pricing_and_sla.pdf",
+        "lab_safety_and_machine_rules.pdf",
+        "materials_inventory.csv"
+      ],
+      "lexical_coverage": 0.375,
+      "notes": "The pricing PDF provides the base formula. The safety PDF provides rush lead time logic (24h if eligible). The CSV provides 'lead_time_days' for standard restocking scenarios. The calculator tool supports the arithmetic."
+    }
+  ],
+  "unsupported_requests": [],
+  "moved_to_must_refuse": [],
+  "halted": false,
+  "recommendation": ""
+}

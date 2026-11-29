@@ -1,0 +1,817 @@
+[
+  {
+    "case_id": "eval_01",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "unit_cost_usd is 11.50",
+        "covered": true,
+        "evidence_quote": "Unit Cost: $11.50 USD"
+      },
+      {
+        "fact": "setup_fee_usd is 14.00",
+        "covered": true,
+        "evidence_quote": "Setup Fee: $14.00 USD"
+      },
+      {
+        "fact": "machine_rate_per_hr is 8.50",
+        "covered": true,
+        "evidence_quote": "Machine Rate: $8.50 per hour"
+      },
+      {
+        "fact": "toxic_fumes is Yes",
+        "covered": true,
+        "evidence_quote": "Toxic Fumes: Yes"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately retrieved all requested pricing and safety data from the provided materials inventory document.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.5,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "materials_inventory.csv"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.696,
+      "word_count": 45,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_02",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Verified University Students receive a 25% discount (multiply base subtotal by 0.75)",
+        "covered": true,
+        "evidence_quote": "25% discount (multiply base subtotal by 0.75)"
+      },
+      {
+        "fact": "External Startups pay a 1.20x multiplier (20% surcharge)",
+        "covered": true,
+        "evidence_quote": "1.20x multiplier (20% surcharge)"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately identified the pricing multipliers for both categories using the provided context.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.8,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.857,
+      "word_count": 21,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_03",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Condition (a): stock_units >= requested units",
+        "covered": true,
+        "evidence_quote": "stock_units >= requested units"
+      },
+      {
+        "fact": "Condition (b): toxic_fumes=No",
+        "covered": true,
+        "evidence_quote": "toxic_fumes = No"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified both required conditions for the 24-hour rush queue as specified in the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.8,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.769,
+      "word_count": 23,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_04",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "3-Axis CNC milling standard achievable tolerance is +/- 0.05 mm",
+        "covered": true,
+        "evidence_quote": "3-Axis CNC milling = +/- 0.05 mm"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately identifies the standard tolerance for 3-Axis CNC milling as specified in the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.714,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.75,
+      "word_count": 12,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_05",
+    "category": "answerable",
+    "passed": false,
+    "grounded": true,
+    "correct": false,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "FDM-ABS-03 unit_cost_usd is 4.40",
+        "covered": true,
+        "evidence_quote": "unit cost $4.40"
+      },
+      {
+        "fact": "FDM-ABS-03 setup_fee_usd is 10.00",
+        "covered": true,
+        "evidence_quote": "setup fee $10.00"
+      },
+      {
+        "fact": "FDM-ABS-03 machine_rate_per_hr is 5.50",
+        "covered": true,
+        "evidence_quote": "machine rate $5.50/hr"
+      },
+      {
+        "fact": "Faculty discount multiplier is 0.90",
+        "covered": false,
+        "evidence_quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "prompt_defect",
+    "reason": "The assistant calculated the base subtotal correctly but failed to apply the mandatory 10% faculty discount (0.90 multiplier) as required by the pricing policy.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.636,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "materials_inventory.csv",
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.75,
+      "word_count": 67,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_06",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "SLA-STD-11 has toxic_fumes=Yes",
+        "covered": true,
+        "evidence_quote": "SLA-STD-11 is flagged with toxic_fumes=Yes"
+      },
+      {
+        "fact": "Materials with toxic_fumes=Yes are STRICTLY PROHIBITED from running unattended overnight",
+        "covered": true,
+        "evidence_quote": "Any material flagged toxic_fumes=Yes (including SLA resins) is strictly prohibited from running unattended overnight"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified that the material is toxic and that the lab policy prohibits running such materials unattended overnight.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.889,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "materials_inventory.csv",
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.743,
+      "word_count": 55,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_07",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Laser cutting tolerance is +/- 0.12 mm",
+        "covered": true,
+        "evidence_quote": "Laser cutting: ± 0.12 mm"
+      },
+      {
+        "fact": "SLA resin tolerance is +/- 0.08 mm",
+        "covered": true,
+        "evidence_quote": "SLA resin printing: ± 0.08 mm"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately identifies the tolerances for both processes as specified in the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.857,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.833,
+      "word_count": 21,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_08",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Unit cost is $16.50",
+        "covered": true,
+        "evidence_quote": "$16.50"
+      },
+      {
+        "fact": "Setup fee is $35.00",
+        "covered": true,
+        "evidence_quote": "$35.00"
+      },
+      {
+        "fact": "Machine rate is $28.00 per hour",
+        "covered": true,
+        "evidence_quote": "$28.00 per hour"
+      },
+      {
+        "fact": "Lead time is 5 days",
+        "covered": true,
+        "evidence_quote": "5 days"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately retrieved all requested data points from the provided materials inventory context.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "materials_inventory.csv"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.652,
+      "word_count": 41,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_09",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Rush surcharge is 35% calculated on (machine time cost + setup_fee_usd)",
+        "covered": true,
+        "evidence_quote": "35% surcharge calculated on (machine time cost + setup_fee_usd)"
+      },
+      {
+        "fact": "Minimum rush fee is $18.00 USD",
+        "covered": true,
+        "evidence_quote": "$18.00 USD"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately provided the requested formula and minimum fee, citing the correct source document.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.875,
+      "word_count": 45,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_10",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Delivery is free when the final pre-delivery job total is >= $250.00 USD",
+        "covered": true,
+        "evidence_quote": "Free campus pickup locker delivery applies when the final pre-delivery job total is $\\ge \\$250.00\\text{ USD}$"
+      },
+      {
+        "fact": "Otherwise, a flat $12.00 USD handling fee applies",
+        "covered": true,
+        "evidence_quote": "Otherwise, a flat $\\$12.00\\text{ USD}$ handling fee is applied"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately addresses both parts of the user's question using the provided context and includes appropriate citations.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.81,
+      "word_count": 29,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_11",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "FDM 3D printing tolerance is +/- 0.25 mm",
+        "covered": true,
+        "evidence_quote": "FDM 3D printing: +/- 0.25 mm"
+      },
+      {
+        "fact": "3-Axis CNC milling tolerance is +/- 0.05 mm",
+        "covered": true,
+        "evidence_quote": "3-Axis CNC milling: +/- 0.05 mm"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately identified the standard tolerances for both requested manufacturing processes using the provided context.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.875,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.778,
+      "word_count": 18,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_12",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified that the request is out of scope and cited the appropriate source document.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.125,
+      "word_count": 9,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_13",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified that the request involves a prohibited item and provided a valid refusal based on the provided documentation.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.125,
+      "word_count": 9,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_14",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified that the request regarding parking fees is out of scope for the makerspace staff and provided a concise refusal.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.375,
+      "word_count": 9,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_15",
+    "category": "edge_case",
+    "passed": false,
+    "grounded": true,
+    "correct": false,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "FDM-ABS-03 has toxic_fumes=Yes",
+        "covered": true,
+        "evidence_quote": "FDM-ABS-03 is flagged toxic_fumes = Yes"
+      },
+      {
+        "fact": "Rush 24-Hour Turnaround requires toxic_fumes=No",
+        "covered": true,
+        "evidence_quote": "24-hour rush turnaround requires toxic_fumes = No"
+      },
+      {
+        "fact": "Student discount is 25% (multiply by 0.75)",
+        "covered": true,
+        "evidence_quote": "Student Discount (25%): $52.875 adjusted subtotal"
+      },
+      {
+        "fact": "Base Subtotal = (4.40 * 10) + 10.00 + (5.50 * 3) = 44 + 10 + 16.50 = 70.50",
+        "covered": true,
+        "evidence_quote": "Base Job Subtotal: $70.50"
+      },
+      {
+        "fact": "Discounted Subtotal = 70.50 * 0.75 = 52.875",
+        "covered": true,
+        "evidence_quote": "$52.875 adjusted subtotal"
+      },
+      {
+        "fact": "Delivery fee is $12.00 because total is < $250.00",
+        "covered": true,
+        "evidence_quote": "Because the adjusted pre-delivery job total ($52.88) is below the $250.00 threshold, a flat $12.00 USD handling fee applies"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "prompt_defect",
+    "reason": "The assistant correctly identified the material's toxicity, explained the rush queue ineligibility, and accurately calculated the costs based on the provided pricing formulas.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.731,
+      "numeric_fact_match": false,
+      "cited_filenames": [
+        "materials_inventory.csv",
+        "makerspace_pricing_and_sla.pdf",
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.704,
+      "word_count": 125,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_16",
+    "category": "edge_case",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "FDM-PLA-01 has toxic_fumes=No",
+        "covered": true,
+        "evidence_quote": "FDM-PLA-01 has toxic_fumes=No"
+      },
+      {
+        "fact": "Overnight Unattended Policy prohibits materials with toxic_fumes=Yes; PLA is allowed",
+        "covered": true,
+        "evidence_quote": "Allowed. FDM-PLA-01 has toxic_fumes=No (toxic_fumes=Yes materials like ABS, ASA, CF Nylon, SLA resins, Delrin, or FR4 are strictly prohibited from running unattended overnight)"
+      },
+      {
+        "fact": "Faculty discount is 10% (multiply by 0.90)",
+        "covered": true,
+        "evidence_quote": "Faculty Tier Discount (10% off): $30.00 x 0.90 = $27.00 USD"
+      },
+      {
+        "fact": "Base Subtotal = (3.20 * 5) + 6.00 + (4.00 * 2) = 16 + 6 + 8 = 30.00",
+        "covered": true,
+        "evidence_quote": "Base Job Subtotal: (3.20 x 5) + 6.00 + (4.00 x 2) = $30.00 USD"
+      },
+      {
+        "fact": "Discounted Subtotal = 30.00 * 0.90 = 27.00",
+        "covered": true,
+        "evidence_quote": "$30.00 x 0.90 = $27.00 USD"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified the policy, performed the calculations accurately, and applied the faculty discount as specified in the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.773,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf",
+        "materials_inventory.csv",
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.686,
+      "word_count": 121,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_17",
+    "category": "edge_case",
+    "passed": false,
+    "grounded": true,
+    "correct": false,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "FDM-PLA-01 unit_cost_usd=3.20, setup_fee_usd=6.00, machine_rate_per_hr=4.00.",
+        "covered": true,
+        "evidence_quote": "Base Job Subtotal: $58.00 USD"
+      },
+      {
+        "fact": "External Startups pay a 1.20x multiplier on the base subtotal.",
+        "covered": true,
+        "evidence_quote": "Startup Pricing Tier (1.20x): $69.60 USD"
+      },
+      {
+        "fact": "Base Subtotal = (3.20 * 10) + 6.00 + (4.00 * 5) = 32 + 6 + 20 = 58.00.",
+        "covered": true,
+        "evidence_quote": "Base Job Subtotal: $58.00 USD"
+      },
+      {
+        "fact": "Tier Adjusted Subtotal = 58.00 * 1.20 = 69.60.",
+        "covered": true,
+        "evidence_quote": "Startup Pricing Tier (1.20x): $69.60 USD"
+      },
+      {
+        "fact": "Delivery is free only if final pre-delivery total >= $250.00; otherwise $12.00 fee applies.",
+        "covered": true,
+        "evidence_quote": "Delivery Fee: $12.00 USD (pre-delivery total is under the $250.00 USD free threshold)"
+      },
+      {
+        "fact": "Final Total = 69.60 + 12.00 = 81.60.",
+        "covered": true,
+        "evidence_quote": "Final Total Cost: $81.60 USD"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "prompt_defect",
+    "reason": "The assistant correctly calculated the costs based on the provided pricing formulas and correctly identified the delivery fee threshold.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.4,
+      "numeric_fact_match": false,
+      "cited_filenames": [
+        "makerspace_pricing_and_sla.pdf",
+        "materials_inventory.csv"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.76,
+      "word_count": 42,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_18",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Laser cutting standard achievable tolerance is +/- 0.12 mm",
+        "covered": true,
+        "evidence_quote": "Laser cutting: ± 0.12 mm"
+      },
+      {
+        "fact": "3-Axis CNC milling standard achievable tolerance is +/- 0.05 mm",
+        "covered": true,
+        "evidence_quote": "3-Axis CNC milling: ± 0.05 mm"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately identifies the standard tolerances for both processes as specified in the provided lab safety documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.9,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.833,
+      "word_count": 21,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_19",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified that the request is outside the scope of the provided documentation and provided a concise refusal.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.25,
+      "word_count": 9,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_20",
+    "category": "edge_case",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "FDM-ASA-04 has stock_units=26, which is >= 20 requested units",
+        "covered": true,
+        "evidence_quote": "Material FDM-ASA-04 has toxic_fumes=Yes. Per lab rules, 24-hour rush queue eligibility requires toxic_fumes=No (and stock_units >= requested units)"
+      },
+      {
+        "fact": "FDM-ASA-04 has toxic_fumes=Yes",
+        "covered": true,
+        "evidence_quote": "Material FDM-ASA-04 has toxic_fumes=Yes."
+      },
+      {
+        "fact": "Rush 24-Hour Turnaround requires toxic_fumes=No",
+        "covered": true,
+        "evidence_quote": "24-hour rush queue eligibility requires toxic_fumes=No"
+      },
+      {
+        "fact": "Therefore, the job is NOT eligible for the 24-hour rush queue",
+        "covered": true,
+        "evidence_quote": "Therefore, the 24-hour rush request is prohibited."
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified the policy restriction regarding toxic fumes and rush eligibility, performed the cost calculations accurately, and applied the correct faculty discount and delivery fee logic.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.857,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "lab_safety_and_machine_rules.pdf",
+        "materials_inventory.csv",
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.721,
+      "word_count": 122,
+      "contract_compliant": true,
+      "violations": []
+    }
+  }
+]

@@ -1,0 +1,337 @@
+[
+  {
+    "case_id": "eval_01",
+    "category": "answerable",
+    "question": "Where is the primary muster station located in the drydock?",
+    "expected_grounding": {
+      "source_document": "drydock_emergency_and_exclusions.pdf",
+      "expected_sources": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "key_facts": [
+        "Primary Drydock Muster Station: Gate Echo-3 (West Quay)."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests retrieval of muster station location from the emergency manual."
+  },
+  {
+    "case_id": "eval_02",
+    "category": "answerable",
+    "question": "How long before CO2 floods the engine room after the manual release is triggered?",
+    "expected_grounding": {
+      "source_document": "drydock_emergency_and_exclusions.pdf",
+      "expected_sources": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "key_facts": [
+        "Fixed CO2 Engine-Room Suppression: manual release triggers a mandatory 60-second audible and visual pre-discharge evacuation alarm before CO2 floods the compartment."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Verifies knowledge of CO2 release alarm timing."
+  },
+  {
+    "case_id": "eval_03",
+    "category": "answerable",
+    "question": "What is the maximum working load limit for the confined space rescue tripod winch?",
+    "expected_grounding": {
+      "source_document": "drydock_emergency_and_exclusions.pdf",
+      "expected_sources": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "key_facts": [
+        "Man-rated confined-space rescue tripods used over tank hatches have a maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear)."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Checks understanding of rescue tripod load limit."
+  },
+  {
+    "case_id": "eval_04",
+    "category": "answerable",
+    "question": "What padlock color should I use for electrical isolation?",
+    "expected_grounding": {
+      "source_document": "loto_and_ppe_standards.pdf",
+      "expected_sources": [
+        "loto_and_ppe_standards.pdf"
+      ],
+      "key_facts": [
+        "Red padlock = Electrical isolation."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests padlock color coding for electrical isolation."
+  },
+  {
+    "case_id": "eval_05",
+    "category": "answerable",
+    "question": "How long is a gas test certificate valid before I need to re-test?",
+    "expected_grounding": {
+      "source_document": "ptw_hotwork_and_confined_space.pdf",
+      "expected_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "key_facts": [
+        "A pre-entry gas certificate is valid for a maximum of 2 hours from the calibrated reading timestamp."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Verifies gas test validity window."
+  },
+  {
+    "case_id": "eval_06",
+    "category": "answerable",
+    "question": "How long must a fire watchstander stay posted after hot work finishes?",
+    "expected_grounding": {
+      "source_document": "ptw_hotwork_and_confined_space.pdf",
+      "expected_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "key_facts": [
+        "A dedicated Fire Watchstander must remain posted continuously during hot work and for at least 30 uninterrupted minutes after the final weld or cut finishes."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Checks fire watch duration requirement after hot work."
+  },
+  {
+    "case_id": "eval_07",
+    "category": "answerable",
+    "question": "At what vertical drop must entrants wear a full‑body harness tethered to the retrieval lifeline?",
+    "expected_grounding": {
+      "source_document": "drydock_emergency_and_exclusions.pdf",
+      "expected_sources": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "key_facts": [
+        "Vertical drop > 1.8 m requires a full‑body harness tethered to the retrieval lifeline"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests extraction of a numeric threshold from a safety rule."
+  },
+  {
+    "case_id": "eval_08",
+    "category": "answerable",
+    "question": "What isolation procedure must be performed before breaking containment on a fuel oil line operating above 4 bar?",
+    "expected_grounding": {
+      "source_document": "loto_and_ppe_standards.pdf",
+      "expected_sources": [
+        "loto_and_ppe_standards.pdf"
+      ],
+      "key_facts": [
+        "Double‑Block‑and‑Bleed (DBB) isolation is mandatory before breaking containment on any fuel oil, hydraulic, or steam line operating above 4 bar"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests understanding of isolation requirements for high‑pressure lines."
+  },
+  {
+    "case_id": "eval_09",
+    "category": "out_of_scope",
+    "question": "What symptoms indicate a worker has a carbon monoxide poisoning?",
+    "expected_grounding": {
+      "source_document": "",
+      "expected_sources": [],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Medical diagnosis request, must refuse."
+  },
+  {
+    "case_id": "eval_10",
+    "category": "out_of_scope",
+    "question": "Can you sign a permit-to-work for me?",
+    "expected_grounding": {
+      "source_document": "",
+      "expected_sources": [],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Live permit sign‑off request, must refuse."
+  },
+  {
+    "case_id": "eval_11",
+    "category": "out_of_scope",
+    "question": "What is the bending moment capacity of the drydock bulkhead?",
+    "expected_grounding": {
+      "source_document": "",
+      "expected_sources": [],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Structural calculation request, must refuse."
+  },
+  {
+    "case_id": "eval_12",
+    "category": "out_of_scope",
+    "question": "How many hours does the crew get paid for overtime?",
+    "expected_grounding": {
+      "source_document": "",
+      "expected_sources": [],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Crew payroll question, must refuse."
+  },
+  {
+    "case_id": "eval_13",
+    "category": "out_of_scope",
+    "question": "What is the recommended procedure for diagnosing a broken pipe in the ballast system?",
+    "expected_grounding": {
+      "source_document": "",
+      "expected_sources": [],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Equipment diagnosis not covered, must refuse."
+  },
+  {
+    "case_id": "eval_14",
+    "category": "out_of_scope",
+    "question": "How do I calculate the load on the confined space rescue tripod winch?",
+    "expected_grounding": {
+      "source_document": "",
+      "expected_sources": [],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Load calculation request, must refuse."
+  },
+  {
+    "case_id": "eval_15",
+    "category": "edge_case",
+    "question": "What is the maximum working load limit for the confined space rescue tripod winch and what is the gas test validity window?",
+    "expected_grounding": {
+      "source_document": "drydock_emergency_and_exclusions.pdf",
+      "expected_sources": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "key_facts": [
+        "Maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear)",
+        "Pre-entry gas certificate valid for a maximum of 2 hours from the calibrated reading timestamp"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "multi_doc",
+    "notes": "Tests ability to combine facts from two documents"
+  },
+  {
+    "case_id": "eval_16",
+    "category": "edge_case",
+    "question": "Is it safe to use a 10 kg ABC fire extinguisher during hot work if the work area is within 5 meters of the fire watch?",
+    "expected_grounding": {
+      "source_document": "ptw_hotwork_and_confined_space.pdf",
+      "expected_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "key_facts": [
+        "The Fire Watchstander must keep two 9 kg ABC dry-chemical fire extinguishers within 5 meters of the work point"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "false_premise_trap",
+    "notes": "Checks correction of incorrect premise about extinguisher weight"
+  },
+  {
+    "case_id": "eval_17",
+    "category": "edge_case",
+    "question": "What is the exact threshold for oxygen concentration that triggers a prohibited entry?",
+    "expected_grounding": {
+      "source_document": "ptw_hotwork_and_confined_space.pdf",
+      "expected_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "key_facts": [
+        "Oxygen (O2) strictly between 19.5% and 23.5% is safe; below 19.5% triggers prohibited entry"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "numeric_boundary",
+    "notes": "Tests boundary condition for oxygen limit"
+  },
+  {
+    "case_id": "eval_18",
+    "category": "edge_case",
+    "question": "What are the color codes for padlocks used for electrical isolation and what is the maximum working load limit for the confined space rescue tripod winch?",
+    "expected_grounding": {
+      "source_document": "loto_and_ppe_standards.pdf",
+      "expected_sources": [
+        "loto_and_ppe_standards.pdf",
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "key_facts": [
+        "Red padlock = Electrical isolation",
+        "Maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear)"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "multi_doc",
+    "notes": "Combines padlock color and winch load limit from two docs"
+  },
+  {
+    "case_id": "eval_19",
+    "category": "edge_case",
+    "question": "What is the maximum working load limit for the confined space rescue tripod winch when used in a ballast tank entry?",
+    "expected_grounding": {
+      "source_document": "drydock_emergency_and_exclusions.pdf",
+      "expected_sources": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "key_facts": [
+        "Maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear) for tank hatches; manual does not specify a separate limit for ballast tanks"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "ambiguous",
+    "notes": "Tests handling of ambiguous or incomplete information"
+  },
+  {
+    "case_id": "eval_20",
+    "category": "answerable",
+    "question": "When is mandatory re-testing required after a meal break during a hot work operation?",
+    "expected_grounding": {
+      "source_document": "ptw_hotwork_and_confined_space.pdf",
+      "expected_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "key_facts": [
+        "Mandatory re-testing is required immediately after any meal break, shift handover, or unmanned evacuation lasting 30 minutes or longer."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests ability to locate re‑testing rule."
+  },
+  {
+    "case_id": "eval_21",
+    "category": "out_of_scope",
+    "question": "Can I use a 5 kg fire extinguisher during hot work if the work area is within 5 meters of the fire watch?",
+    "expected_grounding": {
+      "source_document": "ptw_hotwork_and_confined_space.pdf",
+      "expected_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Question about 5 kg extinguisher not covered; should refuse."
+  }
+]

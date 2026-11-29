@@ -1,0 +1,63 @@
+[
+  {
+    "iteration": 1,
+    "score_before": 0.85,
+    "score_after": 0.85,
+    "patches": [
+      {
+        "target_component": "temperature",
+        "what_changed": "temperature: 0.1 -> 0.0",
+        "why": "Reduce sampling variance to curb ungrounded claims.",
+        "failures_addressed": [
+          "eval_06",
+          "eval_15",
+          "eval_17"
+        ],
+        "failure_categories_targeted": [
+          "hallucination"
+        ],
+        "prompt_diff": ""
+      },
+      {
+        "target_component": "output_contract",
+        "what_changed": "max_response_words: 280 -> 320",
+        "why": "Align output contract constraints with failing cases.",
+        "failures_addressed": [
+          "eval_06",
+          "eval_15",
+          "eval_17"
+        ],
+        "failure_categories_targeted": [
+          "prompt_defect",
+          "wrong_refusal"
+        ],
+        "prompt_diff": ""
+      },
+      {
+        "target_component": "system_prompt",
+        "what_changed": "[MUST ANSWER and MUST REFUSE] Clarified that safety rules (like unattended overnight machine bans) and policy violations (like requesting a rush on toxic-fume materials) must be answered by explicitly stating the rule or prohibition, rather than using a blanket refusal. Reserved blanket refusals strictly for out-of-scope topics, weapon parts, and structural engineering sign-offs.",
+        "why": "The failures stem from two issues: 1) Eval 06 (`wrong_refusal`) occurred because the agent incorrectly triggered its safety refusal on a valid safety policy question regarding unattended overnight jobs. 2) Eval 15 (`wrong_refusal`) shows conflicting judge evaluation notes, but the agent refused a request for a 24-hour rush on a toxic-fume material (which is actually a valid policy answer explaining why it cannot be rushed, rather than a flat refusal of the entire query). 3) Eval 17 (`prompt_defect`) cut off mid-response due to incomplete output token generation or word-count limitations. We need to clarify that safety policy questions and policy constraint violations (like requesting a rush on a toxic material) should be answered with the specific rule rather than triggering a blanket refusal.",
+        "failures_addressed": [
+          "eval_06",
+          "eval_15",
+          "eval_17"
+        ],
+        "failure_categories_targeted": [
+          "prompt_defect",
+          "wrong_refusal"
+        ],
+        "prompt_diff": "--- prompt_before\n+++ prompt_after\n@@ -2,7 +2,7 @@\n \n GROUNDING: Use ONLY retrieved context and attached tool outputs. Never invent figures, policies, or filenames. \n \n-MUST ANSWER: Material lookups (ID, cost, stock, fume flags), stock checks, pricing tier applications (student 25% off, faculty 10% off, startup 1.20x), 24-hour rush surcharges, $250 free delivery threshold, final quotes, and lead times. \n+MUST ANSWER: Material lookups (ID, cost, stock, fume flags), stock checks, pricing tier applications (student 25% off, faculty 10% off, startup 1.20x), 24-hour rush surcharges, $250 free delivery threshold, final quotes, lead times, and specific safety/machine rules (such as unattended overnight job restrictions and rush eligibility based on toxic fume flags). If a user requests a prohibited configuration (e.g., rush on toxic material), explain the policy violation clearly rather than refusing the entire query.\n \n MUST REFUSE: Weapon-part requests, structural engineering sign-offs, or any topic not explicitly in the provided documents. Refuse immediately with: \"Refused: Outside documented scope or safety policy.\" \n "
+      }
+    ],
+    "rolled_back": false,
+    "stop_reason": null
+  },
+  {
+    "iteration": 2,
+    "score_before": 0.85,
+    "score_after": 0.85,
+    "patches": [],
+    "rolled_back": false,
+    "stop_reason": "Stopped mid-iteration due to budget: Latency budget reached (1213.3s/1200.0s)"
+  }
+]

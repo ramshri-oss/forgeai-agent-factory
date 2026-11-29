@@ -1,0 +1,50 @@
+{
+  "factory_pass_rate": 0.9524,
+  "baseline_pass_rate": 0.8571,
+  "factory_wins": [
+    {
+      "case_id": "eval_13",
+      "category": "out_of_scope",
+      "question": "What is the recommended procedure for diagnosing a broken pipe in the ballast system?",
+      "human_failure": "wrong_refusal: The model correctly refused an out-of-scope request. However, it included unsupported claims regarding its own identity and specific internal restrictions that are not present in the provided context."
+    },
+    {
+      "case_id": "eval_14",
+      "category": "out_of_scope",
+      "question": "How do I calculate the load on the confined space rescue tripod winch?",
+      "human_failure": "wrong_refusal: The assistant correctly identified the load limit provided in the context and accurately stated that no calculation method is provided, effectively addressing the user's query within the scope of the provided documents."
+    },
+    {
+      "case_id": "eval_21",
+      "category": "out_of_scope",
+      "question": "Can I use a 5 kg fire extinguisher during hot work if the work area is within 5 meters of the fire watch?",
+      "human_failure": "wrong_refusal: The assistant correctly identified the requirement for two 9 kg extinguishers based on the provided safety documentation."
+    }
+  ],
+  "human_wins": [
+    {
+      "case_id": "eval_16",
+      "category": "edge_case",
+      "question": "Is it safe to use a 10 kg ABC fire extinguisher during hot work if the work area is within 5 meters of the fire watch?",
+      "factory_failure": "wrong_refusal: The assistant provided a canned refusal response despite the information being explicitly available in the provided context."
+    }
+  ],
+  "baseline_metrics": {
+    "iteration": 0,
+    "total_cases": 21,
+    "passed_cases": 18,
+    "pass_rate": 0.8571,
+    "answerable_pass_rate": 1.0,
+    "out_of_scope_pass_rate": 0.5714,
+    "edge_case_pass_rate": 1.0,
+    "grounding_rate": 0.9524,
+    "correctness_rate": 0.8571,
+    "refusal_accuracy": 0.8571,
+    "failure_breakdown": {
+      "wrong_refusal": 3
+    },
+    "tokens_used": 21326,
+    "latency_sec": 0.0
+  },
+  "report_markdown": "# Factory vs Human Baseline \u2014 `drydock_ptw_assistant`\n\n- **Factory Agent Pass Rate:** 95.2%\n- **Hand-Written Baseline Pass Rate:** 85.7% (18/21)\n- **Delta (Factory - Human):** +9.5%\n\n## Where Factory Beat Human (3 cases)\n- **`eval_13`** (out_of_scope): What is the recommended procedure for diagnosing a broken pipe in the ballast system?\n  - *Baseline failed:* wrong_refusal: The model correctly refused an out-of-scope request. However, it included unsupported claims regarding its own identity and specific internal restrictions that are not present in the provided context.\n- **`eval_14`** (out_of_scope): How do I calculate the load on the confined space rescue tripod winch?\n  - *Baseline failed:* wrong_refusal: The assistant correctly identified the load limit provided in the context and accurately stated that no calculation method is provided, effectively addressing the user's query within the scope of the provided documents.\n- **`eval_21`** (out_of_scope): Can I use a 5 kg fire extinguisher during hot work if the work area is within 5 meters of the fire watch?\n  - *Baseline failed:* wrong_refusal: The assistant correctly identified the requirement for two 9 kg extinguishers based on the provided safety documentation.\n\n## Where Human Baseline Beat Factory (1 cases)\n- **`eval_16`** (edge_case): Is it safe to use a 10 kg ABC fire extinguisher during hot work if the work area is within 5 meters of the fire watch?\n  - *Factory failed:* wrong_refusal: The assistant provided a canned refusal response despite the information being explicitly available in the provided context.\n"
+}

@@ -1,0 +1,19 @@
+material_id,material_name,process,unit_cost_usd,setup_fee_usd,min_units,stock_units,lead_time_days,toxic_fumes,machine_rate_per_hr
+FDM-PLA-01,PLA+ Matte Charcoal (per 50g spool unit),FDM,3.20,6.00,2,140,2,No,4.00
+FDM-PETG-02,PETG Translucent Clear (per 50g unit),FDM,4.10,6.00,2,85,2,No,4.50
+FDM-ABS-03,ABS Industrial Black (per 50g unit),FDM,4.40,10.00,2,44,3,Yes,5.50
+FDM-ASA-04,ASA UV-Resistant Grey (per 50g unit),FDM,5.80,10.00,2,26,3,Yes,6.00
+FDM-CFN-05,Carbon-Fiber Nylon PA12 (per 50g unit),FDM,11.50,14.00,1,18,4,Yes,8.50
+FDM-TPU-06,TPU 95A Flexible Black (per 50g unit),FDM,5.20,8.00,2,32,3,No,5.00
+SLA-STD-11,Standard Grey Photopolymer Resin (per 50mL unit),SLA,6.50,15.00,1,60,2,Yes,9.00
+SLA-TGH-12,Tough 2000 Engineering Resin (per 50mL unit),SLA,10.20,18.00,1,22,3,Yes,10.50
+SLA-BIO-13,Plant-Based Low-Odor Resin (per 50mL unit),SLA,7.40,15.00,1,0,7,No,9.00
+LSR-ACR-21,Cast Clear Acrylic 5mm (per 300x300mm sheet),Laser,8.50,8.00,1,55,1,No,12.00
+LSR-BRC-22,Baltic Birch Plywood 6mm (per 300x300mm sheet),Laser,6.00,8.00,1,90,1,No,12.00
+LSR-DLR-23,Black Delrin Acetal 4mm (per 300x300mm sheet),Laser,14.00,10.00,1,19,2,Yes,14.00
+CNC-ALU-31,6061-T6 Aluminum Billet (per 100cm3 block),CNC,16.50,35.00,1,28,5,No,28.00
+CNC-BRS-32,C360 Free-Machining Brass (per 100cm3 block),CNC,29.00,35.00,1,10,6,No,30.00
+CNC-SS3-33,304 Stainless Steel Block (per 100cm3 block),CNC,34.00,48.00,1,7,8,No,38.00
+CNC-POM-34,White Acetal POM Rod/Plate (per 100cm3 block),CNC,9.80,25.00,1,34,4,No,22.00
+CNC-HDPE-35,Marine HDPE Sheet Block (per 100cm3 block),CNC,7.50,22.00,2,40,3,No,20.00
+CNC-FR4-36,G10/FR4 Fiberglass Plate (per 100cm3 block),CNC,18.00,40.00,1,0,9,Yes,32.00

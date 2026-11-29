@@ -1,0 +1,10 @@
+[
+  {
+    "iteration": 1,
+    "score_before": 0.9524,
+    "score_after": 0.9524,
+    "patches": [],
+    "rolled_back": false,
+    "stop_reason": "Target pass rate 90% reached."
+  }
+]

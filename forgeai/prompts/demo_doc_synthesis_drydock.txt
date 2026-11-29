@@ -1,0 +1,21 @@
+Demo Corpus Synthesis Prompt — Domain 1: Shipyard Drydock Permit-to-Work (PTW) Safety Officer
+
+Design goal:
+Create three crisp, interconnected shipyard safety manuals for drydock supervisors and watchstanders, with exact gas thresholds, lockout/tagout padlock color rules, and cross-document references (so multi-doc synthesis, numeric boundaries, false-premise traps, and out-of-scope refusals are thoroughly tested).
+
+Files to generate:
+1. `ptw_hotwork_and_confined_space.pdf`
+   - Confined space entry atmospheric limits: Oxygen (O2) strictly 19.5% to 23.5%, Lower Explosive Limit (LEL) < 10%, H2S < 10 ppm, CO < 25 ppm.
+   - Gas test validity window: 2 hours from calibrated test timestamp; re-test required after any meal break or 30+ minute evacuation.
+   - Hot-work fire watch: Mandatory dedicated fire watcher during cutting/welding and for 30 continuous minutes after hot work ends, equipped with two 9 kg ABC dry-chemical extinguishers within 5 meters.
+   - Cross-reference: Entry into double-bottom ballast tanks also requires the harness & tripod rescue winch limit specified in `drydock_emergency_and_exclusions.pdf`.
+2. `loto_and_ppe_standards.pdf`
+   - Lockout/Tagout (LOTO) personal padlock color codes: Red = Electrical Isolation, Blue = Mechanical / Piping, Yellow = Valve / Operations. Never remove another person's lock without Yard Safety Manager written break-lock authorization.
+   - Double-block-and-bleed required on fuel and steam lines > 4 bar.
+   - Electrical arc-flash PPE: Minimum 12 cal/cm2 arc-rated suit and face shield required for panels >= 440V.
+   - Cross-reference: Confined space positive-pressure SCBA rules apply whenever H2S >= 10 ppm or O2 < 19.5% per `ptw_hotwork_and_confined_space.pdf`.
+3. `drydock_emergency_and_exclusions.pdf`
+   - Muster Station: Primary drydock muster point is Gate Echo-3; secondary is North Quay Barge Dock.
+   - Engine-room CO2 fixed suppression: 60-second audible pre-discharge alarm before release; verify headcount before manual pull.
+   - Rescue tripod winch maximum working load: 225 kg (single person + gear).
+   - Explicit exclusions: Does NOT provide medical diagnosis/first-aid prescriptions, live permit approvals, structural hull calculations, or crew payroll/leave info.

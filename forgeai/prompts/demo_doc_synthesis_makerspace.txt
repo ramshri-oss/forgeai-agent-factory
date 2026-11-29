@@ -1,0 +1,21 @@
+Demo Corpus Synthesis Prompt — Domain 2: University Makerspace & CNC Fabrication Quoter
+
+Design goal:
+Create a mixed-format fabrication desk corpus pairing a structured CSV materials/rates table with two PDF lab rulebooks that require CSV lookups, multi-tier discount/surcharge calculations, and fume-safety constraints.
+
+Files to generate:
+1. `materials_inventory.csv`
+   - Columns: `material_id`, `material_name`, `process`, `unit_cost_usd`, `setup_fee_usd`, `min_units`, `stock_units`, `lead_time_days`, `toxic_fumes`, `machine_rate_per_hr`
+   - 18 realistic materials spanning FDM 3D printing, SLA resin, Laser Cutting, and 3-Axis CNC Milling.
+2. `lab_safety_and_machine_rules.pdf`
+   - Overnight unattended runs: Strictly PROHIBITED for any material with `toxic_fumes=Yes` (must run staffed before 20:00 with HEPA/carbon fume extractor active).
+   - Rush 24-hour queue: Available ONLY when `stock_units >= requested_units` and `toxic_fumes=No`; adds a 35% rush surcharge on (machine time cost + setup_fee_usd), with an $18 minimum rush fee.
+   - File tolerances: FDM +/- 0.25 mm, SLA +/- 0.08 mm, CNC +/- 0.05 mm.
+3. `makerspace_pricing_and_sla.pdf`
+   - Pricing tiers (applied to material cost + setup_fee_usd + machine time cost, BEFORE rush fee):
+     - Verified University Students: 25% discount.
+     - Faculty / Research Grants: 10% discount.
+     - External Startups: 1.20x multiplier (20% surcharge).
+   - Campus locker delivery: Free for net job total >= $250 USD; otherwise $12 handling fee.
+   - Failed-print remake SLA: Free reprint within 5 business days if failure is caused by machine fault; user-design wall-thickness < 1.0 mm failures are billed normally.
+   - Explicit out-of-scope boundaries: Zero firearm/weapon parts, zero PE structural load certifications, zero campus parking or tuition questions.

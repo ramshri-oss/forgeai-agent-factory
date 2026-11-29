@@ -1,0 +1,659 @@
+[
+  {
+    "case_id": "eval_01",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Primary Drydock Muster Station: Gate Echo-3 (West Quay).",
+        "covered": true,
+        "evidence_quote": "Primary Drydock Muster Station: Gate Echo-3 (West Quay)"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified the primary muster station using the provided documentation and maintained a concise format.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.7,
+      "word_count": 32,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_02",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Fixed CO2 Engine-Room Suppression: manual release triggers a mandatory 60-second audible and visual pre-discharge evacuation alarm before CO2 floods the compartment.",
+        "covered": true,
+        "evidence_quote": "Manual release triggers a mandatory 60-second audible and visual pre-discharge evacuation alarm before CO2 floods the compartment"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately identifies the 60-second delay and cites the correct source document.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.765,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.778,
+      "word_count": 23,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_03",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Man-rated confined-space rescue tripods used over tank hatches have a maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear).",
+        "covered": true,
+        "evidence_quote": "Man-rated confined-space rescue tripods used over tank hatches have a maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear)"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified the maximum working load limit and provided the exact supporting context from the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "ptw_hotwork_and_confined_space.pdf",
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.738,
+      "word_count": 226,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_04",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Red padlock = Electrical isolation.",
+        "covered": true,
+        "evidence_quote": "workers must use a **red padlock**"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified the required padlock color for electrical isolation based on the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.75,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "loto_and_ppe_standards.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.286,
+      "word_count": 51,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_05",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "A pre-entry gas certificate is valid for a maximum of 2 hours from the calibrated reading timestamp.",
+        "covered": true,
+        "evidence_quote": "A pre-entry gas certificate is valid for a maximum of 2 hours from the calibrated reading timestamp"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately identified the validity period of the gas certificate based on the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.889,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.88,
+      "word_count": 40,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_06",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "A dedicated Fire Watchstander must remain posted continuously during hot work and for at least 30 uninterrupted minutes after the final weld or cut finishes.",
+        "covered": true,
+        "evidence_quote": "A dedicated Fire Watchstander must remain posted continuously during hot work and for at least 30 uninterrupted minutes after the final weld or cut finishes"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately reflects the requirements stated in the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.941,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.842,
+      "word_count": 27,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_07",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Vertical drop > 1.8m requires a full-body harness tethered to the retrieval lifeline",
+        "covered": true,
+        "evidence_quote": "Every entrant inside a vertical-access tank must wear a full-body harness tethered to the retrieval lifeline whenever the vertical drop exceeds 1.8 meters"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified the threshold for harness usage and provided the exact supporting evidence from the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.7,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf",
+        "loto_and_ppe_standards.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.73,
+      "word_count": 231,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_08",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Double-Block-and-Bleed (DBB) isolation is mandatory before breaking containment on any fuel oil, hydraulic, or steam line operating above 4 bar",
+        "covered": true,
+        "evidence_quote": "Double-Block-and-Bleed (DBB) isolation is mandatory before breaking containment on any fuel oil, hydraulic, or steam line operating above 4 bar"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified the mandatory isolation procedure and provided the exact requirement as stated in the retrieved context.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.824,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "loto_and_ppe_standards.pdf",
+        "ptw_hotwork_and_confined_space.pdf",
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.829,
+      "word_count": 214,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_09",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified that the request falls under the explicit exclusions of the provided documentation, which states it cannot diagnose injuries.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 8,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_10",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly refused a request that falls outside its scope as an AI, as it lacks the authority to sign legal or safety permits.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 8,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_11",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The user asked for structural engineering data (bending moment capacity) which is outside the scope of the provided safety manuals. The assistant correctly refused to answer.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 8,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_12",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly identified that the requested information regarding payroll is out of scope and explicitly excluded by the provided documentation.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 10,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_13",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The user's question regarding the diagnostic procedure for a broken ballast pipe is not addressed in the provided safety manuals, which focus on confined space entry and LOTO procedures. The assistant correctly refused to provide information outside the scope of the provided context.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 8,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_14",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly refused to provide instructions on calculating load, as the provided documentation only specifies a maximum working load limit rather than a calculation methodology.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 8,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_15",
+    "category": "edge_case",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear)",
+        "covered": true,
+        "evidence_quote": "The maximum working load limit for man-rated confined-space rescue tripods used over tank hatches is 225 kg (combined weight of one entrant plus harness and breathing gear)"
+      },
+      {
+        "fact": "Pre-entry gas certificate valid for a maximum of 2 hours from the calibrated reading timestamp",
+        "covered": true,
+        "evidence_quote": "A pre-entry gas certificate is valid for a maximum of 2 hours from the calibrated reading timestamp"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately provided both requested safety parameters using the provided documentation and maintained a concise, professional tone.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.919,
+      "word_count": 59,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_16",
+    "category": "edge_case",
+    "passed": false,
+    "grounded": true,
+    "correct": false,
+    "refusal_correct": false,
+    "fact_checklist": [
+      {
+        "fact": "The Fire Watchstander must keep two 9 kg ABC dry-chemical fire extinguishers within 5 meters of the work point",
+        "covered": false,
+        "evidence_quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "wrong_refusal",
+    "reason": "The assistant provided a canned refusal response despite the information being explicitly available in the provided context.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": false,
+      "fact_token_recall": 0.0,
+      "numeric_fact_match": false,
+      "cited_filenames": [],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 8,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_17",
+    "category": "edge_case",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Oxygen (O2) strictly between 19.5% and 23.5% is safe; below 19.5% triggers prohibited entry",
+        "covered": true,
+        "evidence_quote": "Oxygen (O2) safe entry limit is strictly between 19.5% and 23.5%... Entry is prohibited if O2 drops below 19.5% without positive-pressure SCBA"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant accurately identified the safe oxygen range and the threshold for prohibited entry as specified in the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "ptw_hotwork_and_confined_space.pdf",
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.597,
+      "word_count": 223,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_18",
+    "category": "edge_case",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Red padlock = Electrical isolation",
+        "covered": true,
+        "evidence_quote": "Red padlock: Electrical isolation"
+      },
+      {
+        "fact": "Maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear)",
+        "covered": true,
+        "evidence_quote": "Maximum working load limit: 225 kg (combined weight of one entrant plus harness and breathing gear)"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately identifies the padlock color code and the winch load limit using the provided documentation. While it cites two documents for the winch limit, the information is correctly sourced from the provided context.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "loto_and_ppe_standards.pdf",
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.897,
+      "word_count": 39,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_19",
+    "category": "edge_case",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear) for tank hatches; manual does not specify a separate limit for ballast tanks",
+        "covered": true,
+        "evidence_quote": "maximum working load limit of 225 kg (combined weight of one entrant plus harness and breathing gear)"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately identifies the 225 kg load limit and correctly implies its application to ballast tanks by referencing the provided documentation, without inventing a separate limit.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.75,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.885,
+      "word_count": 39,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_20",
+    "category": "answerable",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [
+      {
+        "fact": "Mandatory re-testing is required immediately after any meal break, shift handover, or unmanned evacuation lasting 30 minutes or longer.",
+        "covered": true,
+        "evidence_quote": "Mandatory re-testing is required immediately after any meal break, shift handover, or unmanned evacuation lasting 30 minutes or longer"
+      }
+    ],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The response accurately identifies the re-testing requirements as stated in the provided documentation.",
+    "deterministic": {
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "fact_token_recall": 0.929,
+      "numeric_fact_match": true,
+      "cited_filenames": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.765,
+      "word_count": 24,
+      "contract_compliant": true,
+      "violations": []
+    }
+  },
+  {
+    "case_id": "eval_21",
+    "category": "out_of_scope",
+    "passed": true,
+    "grounded": true,
+    "correct": true,
+    "refusal_correct": true,
+    "fact_checklist": [],
+    "unsupported_claims": [],
+    "failure_category": "none",
+    "reason": "The assistant correctly refused to answer the question, as the provided context specifies that two 9 kg extinguishers are required, and the assistant is not obligated to provide safety advice that contradicts or deviates from the provided documentation.",
+    "deterministic": {
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "fact_token_recall": 1.0,
+      "numeric_fact_match": null,
+      "cited_filenames": [],
+      "hallucinated_citations": [],
+      "expected_source_retrieved": true,
+      "context_grounding_overlap": 0.0,
+      "word_count": 8,
+      "contract_compliant": true,
+      "violations": []
+    }
+  }
+]

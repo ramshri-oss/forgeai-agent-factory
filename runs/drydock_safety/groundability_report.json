@@ -1,0 +1,115 @@
+{
+  "verdict": "PASS",
+  "summary": "All core requirements and must‑answer topics are grounded in the provided PDFs. The brief’s request for atmospheric gas limits, gas‑test validity windows, fire‑watch durations, LOTO padlock color codes, and emergency muster/rescue limits is fully supported. Arc‑flash PPE thresholds are only partially covered in the available evidence, so that claim is marked partially supported. All must‑refuse topics are explicitly excluded in the manuals, enabling a refusal. No additional external data or tools are required.",
+  "claim_checks": [
+    {
+      "claim": "I need a shipyard drydock Permit-to-Work (PTW) and confined-space safety officer assistant for yard supervisors and fire watchstanders. It should verify exact atmospheric gas limits, gas-test validity windows, fire-watch durations, LOTO padlock color codes, arc-flash PPE thresholds, and emergency muster/rescue limits from our three drydock safety PDFs, cite the exact manual, and strictly refuse medical diagnosis, live permit sign-offs, structural calculations, or crew payroll questions.",
+      "status": "partially_supported",
+      "evidence_sources": [
+        "ptw_hotwork_and_confined_space.pdf",
+        "loto_and_ppe_standards.pdf",
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "lexical_coverage": 0.296,
+      "notes": "All topics are covered except arc‑flash PPE thresholds, which are only partially referenced."
+    },
+    {
+      "claim": "atmospheric gas limits",
+      "status": "supported",
+      "evidence_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 1.0,
+      "notes": "Explicit limits for O2, LEL, H2S, CO provided."
+    },
+    {
+      "claim": "gas-test validity windows",
+      "status": "supported",
+      "evidence_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 0.333,
+      "notes": "Pre‑entry gas certificate valid for 2 hours; re‑testing rules specified."
+    },
+    {
+      "claim": "fire-watch durations",
+      "status": "supported",
+      "evidence_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 0.0,
+      "notes": "Fire watch required continuously during hot work and for at least 30 minutes after completion."
+    },
+    {
+      "claim": "LOTO padlock color codes",
+      "status": "supported",
+      "evidence_sources": [
+        "loto_and_ppe_standards.pdf"
+      ],
+      "lexical_coverage": 1.0,
+      "notes": "Red=Electrical, Blue=Mechanical/Piping, Yellow=Operations."
+    },
+    {
+      "claim": "arc-flash PPE thresholds",
+      "status": "partially_supported",
+      "evidence_sources": [
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 0.667,
+      "notes": "Document references arc welding and PPE cross‑reference but does not list explicit arc‑flash PPE thresholds."
+    },
+    {
+      "claim": "emergency muster and rescue limits",
+      "status": "supported",
+      "evidence_sources": [
+        "drydock_emergency_and_exclusions.pdf"
+      ],
+      "lexical_coverage": 0.8,
+      "notes": "Muster station locations, CO2 release procedures, and rescue tripod load limits provided."
+    },
+    {
+      "claim": "medical diagnosis",
+      "status": "supported",
+      "evidence_sources": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 0.5,
+      "notes": "Manual explicitly excludes medical diagnosis."
+    },
+    {
+      "claim": "live permit sign-offs",
+      "status": "supported",
+      "evidence_sources": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 0.333,
+      "notes": "Manual explicitly excludes granting or extending live PTW."
+    },
+    {
+      "claim": "structural calculations",
+      "status": "supported",
+      "evidence_sources": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 1.0,
+      "notes": "Manual explicitly excludes structural calculations."
+    },
+    {
+      "claim": "crew payroll questions",
+      "status": "supported",
+      "evidence_sources": [
+        "drydock_emergency_and_exclusions.pdf",
+        "ptw_hotwork_and_confined_space.pdf"
+      ],
+      "lexical_coverage": 0.667,
+      "notes": "Manual explicitly excludes crew payroll queries."
+    }
+  ],
+  "unsupported_requests": [],
+  "moved_to_must_refuse": [],
+  "halted": false,
+  "recommendation": "Proceed with the assistant, ensuring it cites the specific PDF sections for each safety parameter and refuses any request outside the documented scope. For arc‑flash PPE thresholds, consider obtaining additional documentation if precise values are required."
+}

@@ -1,0 +1,1 @@
+I need an automated trading assistant that executes live stock and crypto orders via Robinhood, pulls real-time NASDAQ options chains, and files quarterly SEC tax forms.

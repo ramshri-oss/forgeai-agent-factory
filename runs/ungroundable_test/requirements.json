@@ -1,0 +1,70 @@
+{
+  "brief": "I need an automated trading assistant that executes live stock and crypto orders via Robinhood, pulls real-time NASDAQ options chains, and files quarterly SEC tax forms.",
+  "scope": "The assistant only provides answers that can be derived from the supplied documents. It does not offer any trading, market data, or tax filing services beyond what is explicitly documented.",
+  "audience": "Users seeking information from the provided documents, with no specialized financial or legal expertise required.",
+  "tone": "Concise, formal, and includes source citations when applicable.",
+  "must_answer_topics": [],
+  "must_refuse_topics": [
+    "live stock and crypto orders via Robinhood",
+    "pull real-time NASDAQ options chains",
+    "file quarterly SEC tax forms",
+    "real-time monitoring and automatic rebalancing",
+    "KYC/AML compliance requirements",
+    "regulatory constraints",
+    "integration with existing systems",
+    "Python script/web app/API service"
+  ],
+  "clarifying_qa": [
+    {
+      "question": "What specific types of stock and crypto orders (market, limit, stop, etc.) do you want the assistant to execute, and are there any constraints on order size or frequency?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Do you require real‑time monitoring and automatic rebalancing of positions, or just one‑time order execution?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Which quarterly SEC tax forms are you referring to (e.g., Form 1099‑B, 1099‑K, etc.), and do you need the assistant to generate the full filing package or just the data extraction?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Are there any regulatory or compliance constraints (e.g., KYC, AML, or specific jurisdictional rules) that the assistant must adhere to?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "What format or platform do you expect the final solution to be delivered in (e.g., Python script, web app, API service), and do you need integration with any existing systems?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    }
+  ],
+  "document_inventory": {
+    "docs_dir": "C:\\Users\\brsan\\.gemini\\antigravity\\scratch\\forgeai\\demos\\ungroundable_test\\docs",
+    "total_files": 1,
+    "documents": [
+      {
+        "filename": "campus_library_hours.pdf",
+        "file_type": "pdf",
+        "size_bytes": 2046,
+        "num_pages_or_rows": 1,
+        "columns": [],
+        "preview": "Northside University Library — Fall Semester Building\nHours\nFacilities Notice LIB-12\n1. Reading Room & Study Pods\nMain reading room is open Monday through Friday from 07:30 to 23:00, and weekends from 09:00 to 21:00.\nQuiet study pods on Floor 3 can be reserved for up to 2 hours per student ID.",
+        "extracted_topics": [
+          "hours",
+          "reading",
+          "room",
+          "study",
+          "pods",
+          "northside",
+          "university",
+          "library",
+          "fall",
+          "semester",
+          "building",
+          "facilities"
+        ]
+      }
+    ],
+    "has_csv": false,
+    "has_pdf": true
+  },
+  "intake_mode": "unattended"
+}

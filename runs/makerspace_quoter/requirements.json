@@ -1,0 +1,127 @@
+{
+  "brief": "I need a fabrication desk assistant for students, faculty, and startups using our university makerspace. It should look up material IDs, stock units, unit costs, setup fees, machine hourly rates, and toxic-fume flags from our materials CSV, combine them with our lab safety rules (overnight fume restrictions, 24-hour rush surcharges) and pricing/SLA policies (student 25% discount, faculty 10% discount, external startup 1.20x multiplier, $250 free delivery threshold), calculate accurate job quotes and lead times, and refuse weapon-part requests or structural engineering sign-offs.",
+  "scope": "The assistant calculates fabrication job quotes and lead times for university makerspace users by combining material inventory data (costs, stock, fume flags) with lab safety rules and pricing policies. It strictly refuses requests for weapon parts, structural engineering sign-offs, or any topics not explicitly covered in the provided documentation.",
+  "audience": "Students, faculty, and external startups using the university makerspace; users require accurate, policy-compliant cost estimates and operational constraints without needing to manually parse CSVs or PDFs.",
+  "tone": "Concise, factual, and policy-accurate; responses must include source citations from the provided documents and strictly adhere to the defined safety and pricing rules.",
+  "must_answer_topics": [
+    "Material lookup by ID including unit cost, setup fee, machine rate, and toxic fume flags",
+    "Stock availability check against requested units",
+    "Application of user-specific pricing tiers (student 25% discount, faculty 10% discount, startup 1.20x multiplier)",
+    "Calculation of 24-hour rush surcharges based on lab safety and queue rules",
+    "Determination of free delivery eligibility based on the $250 threshold",
+    "Final job quote calculation and lead time estimation"
+  ],
+  "must_refuse_topics": [
+    "Requests for fabrication of weapon parts",
+    "Structural engineering sign-offs or certifications",
+    "Topics or calculations not explicitly supported by the provided lab safety, pricing, or inventory documents"
+  ],
+  "clarifying_qa": [
+    {
+      "question": "How should the assistant handle requests for materials where the requested quantity exceeds the current stock_units in the CSV? Should it refuse, calculate a quote based on the lead_time_days for restocking, or flag it for manual review?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "For the 'refuse weapon-part requests' requirement, do you have a specific list of prohibited material IDs or keywords, or should the assistant rely on general semantic understanding to identify weapon-related fabrication requests?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "When calculating lead times, should the 24-hour rush surcharge apply to all jobs, or only to those that can be completed within 24 hours based on the machine queue rules and material lead times?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Does the $250 free delivery threshold apply to the final quote after discounts/multipliers are applied, or to the base subtotal before pricing tier adjustments?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Should the assistant provide a breakdown of the quote (showing base cost, fees, discounts, and surcharges separately) or only the final total price and lead time?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    }
+  ],
+  "document_inventory": {
+    "docs_dir": "C:\\Users\\brsan\\.gemini\\antigravity\\scratch\\forgeai\\demos\\makerspace_quoter\\docs",
+    "total_files": 3,
+    "documents": [
+      {
+        "filename": "lab_safety_and_machine_rules.pdf",
+        "file_type": "pdf",
+        "size_bytes": 2794,
+        "num_pages_or_rows": 1,
+        "columns": [],
+        "preview": "Campus Makerspace Lab — Safety, Fume Ventilation &\nMachine Queue Rules\nLab Doc: FAB-OPS-01 | Term: 2026 | Location: Engineering Annex B1\n1. Hazardous Fume & Unattended Overnight Rules\nOvernight Unattended Policy: Any material flagged toxic_fumes=Yes in materials_inventory.csv (such as ABS,\nASA, CF Nylon, SLA resins, Delrin, or FR4) is STRICTLY PROHIBITED from running unattended overnight.\nStaffed Fume-Extraction Window: Materials with toxic_fumes=Yes may only be fabricated during staffed lab\nhours between 08:30 and 20:00 with the dual-stage HEPA/carbon fume extractor running.\n2. 24-Hour Rush Q",
+        "extracted_topics": [
+          "rush",
+          "lab",
+          "fume",
+          "queue",
+          "unattended",
+          "overnight",
+          "toxic_fumes",
+          "hour",
+          "surcharge",
+          "machine",
+          "rules",
+          "yes"
+        ]
+      },
+      {
+        "filename": "makerspace_pricing_and_sla.pdf",
+        "file_type": "pdf",
+        "size_bytes": 2896,
+        "num_pages_or_rows": 1,
+        "columns": [],
+        "preview": "Campus Makerspace Lab — Pricing Tiers, Delivery &\nFabrication SLA\nLab Doc: FAB-BILL-02 | Term: 2026 | Currency: USD\n1. Quote Formula and User Pricing Tiers\nStandard Base Job Subtotal = (unit_cost_usd * units) + setup_fee_usd + (machine_rate_per_hr *\nestimated_hours).\nTier Adjustments (applied to Base Job Subtotal BEFORE any rush surcharge or delivery fee): Verified\nUniversity Students receive a 25% discount (multiply base subtotal by 0.75); Faculty / Grant Labs receive a\n10% discount (multiply by 0.90); External Startups pay a 1.20x multiplier (20% surcharge).\n2. Campus Locker Delivery and Fai",
+        "extracted_topics": [
+          "delivery",
+          "campus",
+          "lab",
+          "usd",
+          "base",
+          "job",
+          "subtotal",
+          "fee",
+          "locker",
+          "pricing",
+          "tiers",
+          "fabrication"
+        ]
+      },
+      {
+        "filename": "materials_inventory.csv",
+        "file_type": "csv",
+        "size_bytes": 1683,
+        "num_pages_or_rows": 18,
+        "columns": [
+          "material_id",
+          "material_name",
+          "process",
+          "unit_cost_usd",
+          "setup_fee_usd",
+          "min_units",
+          "stock_units",
+          "lead_time_days",
+          "toxic_fumes",
+          "machine_rate_per_hr"
+        ],
+        "preview": "CSV File: materials_inventory.csv | Columns: material_id, material_name, process, unit_cost_usd, setup_fee_usd, min_units, stock_units, lead_time_days, toxic_fumes, machine_rate_per_hr\nRow 1: material_id=FDM-PLA-01; material_name=PLA+ Matte Charcoal (per 50g spool unit); process=FDM; unit_cost_usd=3.20; setup_fee_usd=6.00; min_units=2; stock_units=140; lead_time_days=2; toxic_fumes=No; machine_rate_per_hr=4.00\nRow 2: material_id=FDM-PETG-02; material_name=PETG Translucent Clear (per 50g unit); process=FDM; unit_cost_usd=4.10; setup_fee_usd=6.00; min_units=2; stock_units=85; lead_time_days=2; t",
+        "extracted_topics": [
+          "material_id",
+          "material_name",
+          "process",
+          "unit_cost_usd",
+          "setup_fee_usd",
+          "min_units",
+          "stock_units",
+          "lead_time_days",
+          "toxic_fumes",
+          "machine_rate_per_hr",
+          "row",
+          "unit"
+        ]
+      }
+    ],
+    "has_csv": true,
+    "has_pdf": true
+  },
+  "intake_mode": "unattended"
+}

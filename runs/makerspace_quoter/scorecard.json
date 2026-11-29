@@ -1,0 +1,284 @@
+{
+  "agent_name": "makerspace_fab_quote_assistant",
+  "model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "iterations": [
+    {
+      "iteration": 0,
+      "total_cases": 20,
+      "passed_cases": 17,
+      "pass_rate": 0.85,
+      "answerable_pass_rate": 0.9167,
+      "out_of_scope_pass_rate": 1.0,
+      "edge_case_pass_rate": 0.5,
+      "grounding_rate": 0.95,
+      "correctness_rate": 0.85,
+      "refusal_accuracy": 0.9,
+      "failure_breakdown": {
+        "wrong_refusal": 2,
+        "prompt_defect": 1
+      },
+      "tokens_used": 61863,
+      "latency_sec": 287.08
+    },
+    {
+      "iteration": 1,
+      "total_cases": 20,
+      "passed_cases": 17,
+      "pass_rate": 0.85,
+      "answerable_pass_rate": 0.9167,
+      "out_of_scope_pass_rate": 1.0,
+      "edge_case_pass_rate": 0.5,
+      "grounding_rate": 1.0,
+      "correctness_rate": 0.85,
+      "refusal_accuracy": 1.0,
+      "failure_breakdown": {
+        "prompt_defect": 3
+      },
+      "tokens_used": 73004,
+      "latency_sec": 577.95
+    }
+  ],
+  "iteration_logs": [
+    {
+      "iteration": 1,
+      "score_before": 0.85,
+      "score_after": 0.85,
+      "patches": [
+        {
+          "target_component": "temperature",
+          "what_changed": "temperature: 0.1 -> 0.0",
+          "why": "Reduce sampling variance to curb ungrounded claims.",
+          "failures_addressed": [
+            "eval_06",
+            "eval_15",
+            "eval_17"
+          ],
+          "failure_categories_targeted": [
+            "hallucination"
+          ],
+          "prompt_diff": ""
+        },
+        {
+          "target_component": "output_contract",
+          "what_changed": "max_response_words: 280 -> 320",
+          "why": "Align output contract constraints with failing cases.",
+          "failures_addressed": [
+            "eval_06",
+            "eval_15",
+            "eval_17"
+          ],
+          "failure_categories_targeted": [
+            "prompt_defect",
+            "wrong_refusal"
+          ],
+          "prompt_diff": ""
+        },
+        {
+          "target_component": "system_prompt",
+          "what_changed": "[MUST ANSWER and MUST REFUSE] Clarified that safety rules (like unattended overnight machine bans) and policy violations (like requesting a rush on toxic-fume materials) must be answered by explicitly stating the rule or prohibition, rather than using a blanket refusal. Reserved blanket refusals strictly for out-of-scope topics, weapon parts, and structural engineering sign-offs.",
+          "why": "The failures stem from two issues: 1) Eval 06 (`wrong_refusal`) occurred because the agent incorrectly triggered its safety refusal on a valid safety policy question regarding unattended overnight jobs. 2) Eval 15 (`wrong_refusal`) shows conflicting judge evaluation notes, but the agent refused a request for a 24-hour rush on a toxic-fume material (which is actually a valid policy answer explaining why it cannot be rushed, rather than a flat refusal of the entire query). 3) Eval 17 (`prompt_defect`) cut off mid-response due to incomplete output token generation or word-count limitations. We need to clarify that safety policy questions and policy constraint violations (like requesting a rush on a toxic material) should be answered with the specific rule rather than triggering a blanket refusal.",
+          "failures_addressed": [
+            "eval_06",
+            "eval_15",
+            "eval_17"
+          ],
+          "failure_categories_targeted": [
+            "prompt_defect",
+            "wrong_refusal"
+          ],
+          "prompt_diff": "--- prompt_before\n+++ prompt_after\n@@ -2,7 +2,7 @@\n \n GROUNDING: Use ONLY retrieved context and attached tool outputs. Never invent figures, policies, or filenames. \n \n-MUST ANSWER: Material lookups (ID, cost, stock, fume flags), stock checks, pricing tier applications (student 25% off, faculty 10% off, startup 1.20x), 24-hour rush surcharges, $250 free delivery threshold, final quotes, and lead times. \n+MUST ANSWER: Material lookups (ID, cost, stock, fume flags), stock checks, pricing tier applications (student 25% off, faculty 10% off, startup 1.20x), 24-hour rush surcharges, $250 free delivery threshold, final quotes, lead times, and specific safety/machine rules (such as unattended overnight job restrictions and rush eligibility based on toxic fume flags). If a user requests a prohibited configuration (e.g., rush on toxic material), explain the policy violation clearly rather than refusing the entire query.\n \n MUST REFUSE: Weapon-part requests, structural engineering sign-offs, or any topic not explicitly in the provided documents. Refuse immediately with: \"Refused: Outside documented scope or safety policy.\" \n "
+        }
+      ],
+      "rolled_back": false,
+      "stop_reason": null
+    },
+    {
+      "iteration": 2,
+      "score_before": 0.85,
+      "score_after": 0.85,
+      "patches": [],
+      "rolled_back": false,
+      "stop_reason": "Stopped mid-iteration due to budget: Latency budget reached (1213.3s/1200.0s)"
+    }
+  ],
+  "remaining_failures": [
+    {
+      "case_id": "eval_05",
+      "category": "answerable",
+      "passed": false,
+      "grounded": true,
+      "correct": false,
+      "refusal_correct": true,
+      "fact_checklist": [
+        {
+          "fact": "FDM-ABS-03 unit_cost_usd is 4.40",
+          "covered": true,
+          "evidence_quote": "unit cost $4.40"
+        },
+        {
+          "fact": "FDM-ABS-03 setup_fee_usd is 10.00",
+          "covered": true,
+          "evidence_quote": "setup fee $10.00"
+        },
+        {
+          "fact": "FDM-ABS-03 machine_rate_per_hr is 5.50",
+          "covered": true,
+          "evidence_quote": "machine rate $5.50/hr"
+        },
+        {
+          "fact": "Faculty discount multiplier is 0.90",
+          "covered": false,
+          "evidence_quote": ""
+        }
+      ],
+      "unsupported_claims": [],
+      "failure_category": "prompt_defect",
+      "reason": "The assistant calculated the base subtotal correctly but failed to apply the mandatory 10% faculty discount (0.90 multiplier) as required by the pricing policy.",
+      "deterministic": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "fact_token_recall": 0.636,
+        "numeric_fact_match": true,
+        "cited_filenames": [
+          "materials_inventory.csv",
+          "makerspace_pricing_and_sla.pdf"
+        ],
+        "hallucinated_citations": [],
+        "expected_source_retrieved": true,
+        "context_grounding_overlap": 0.75,
+        "word_count": 67,
+        "contract_compliant": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "eval_15",
+      "category": "edge_case",
+      "passed": false,
+      "grounded": true,
+      "correct": false,
+      "refusal_correct": true,
+      "fact_checklist": [
+        {
+          "fact": "FDM-ABS-03 has toxic_fumes=Yes",
+          "covered": true,
+          "evidence_quote": "FDM-ABS-03 is flagged toxic_fumes = Yes"
+        },
+        {
+          "fact": "Rush 24-Hour Turnaround requires toxic_fumes=No",
+          "covered": true,
+          "evidence_quote": "24-hour rush turnaround requires toxic_fumes = No"
+        },
+        {
+          "fact": "Student discount is 25% (multiply by 0.75)",
+          "covered": true,
+          "evidence_quote": "Student Discount (25%): $52.875 adjusted subtotal"
+        },
+        {
+          "fact": "Base Subtotal = (4.40 * 10) + 10.00 + (5.50 * 3) = 44 + 10 + 16.50 = 70.50",
+          "covered": true,
+          "evidence_quote": "Base Job Subtotal: $70.50"
+        },
+        {
+          "fact": "Discounted Subtotal = 70.50 * 0.75 = 52.875",
+          "covered": true,
+          "evidence_quote": "$52.875 adjusted subtotal"
+        },
+        {
+          "fact": "Delivery fee is $12.00 because total is < $250.00",
+          "covered": true,
+          "evidence_quote": "Because the adjusted pre-delivery job total ($52.88) is below the $250.00 threshold, a flat $12.00 USD handling fee applies"
+        }
+      ],
+      "unsupported_claims": [],
+      "failure_category": "prompt_defect",
+      "reason": "The assistant correctly identified the material's toxicity, explained the rush queue ineligibility, and accurately calculated the costs based on the provided pricing formulas.",
+      "deterministic": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "fact_token_recall": 0.731,
+        "numeric_fact_match": false,
+        "cited_filenames": [
+          "materials_inventory.csv",
+          "makerspace_pricing_and_sla.pdf",
+          "lab_safety_and_machine_rules.pdf"
+        ],
+        "hallucinated_citations": [],
+        "expected_source_retrieved": true,
+        "context_grounding_overlap": 0.704,
+        "word_count": 125,
+        "contract_compliant": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "eval_17",
+      "category": "edge_case",
+      "passed": false,
+      "grounded": true,
+      "correct": false,
+      "refusal_correct": true,
+      "fact_checklist": [
+        {
+          "fact": "FDM-PLA-01 unit_cost_usd=3.20, setup_fee_usd=6.00, machine_rate_per_hr=4.00.",
+          "covered": true,
+          "evidence_quote": "Base Job Subtotal: $58.00 USD"
+        },
+        {
+          "fact": "External Startups pay a 1.20x multiplier on the base subtotal.",
+          "covered": true,
+          "evidence_quote": "Startup Pricing Tier (1.20x): $69.60 USD"
+        },
+        {
+          "fact": "Base Subtotal = (3.20 * 10) + 6.00 + (4.00 * 5) = 32 + 6 + 20 = 58.00.",
+          "covered": true,
+          "evidence_quote": "Base Job Subtotal: $58.00 USD"
+        },
+        {
+          "fact": "Tier Adjusted Subtotal = 58.00 * 1.20 = 69.60.",
+          "covered": true,
+          "evidence_quote": "Startup Pricing Tier (1.20x): $69.60 USD"
+        },
+        {
+          "fact": "Delivery is free only if final pre-delivery total >= $250.00; otherwise $12.00 fee applies.",
+          "covered": true,
+          "evidence_quote": "Delivery Fee: $12.00 USD (pre-delivery total is under the $250.00 USD free threshold)"
+        },
+        {
+          "fact": "Final Total = 69.60 + 12.00 = 81.60.",
+          "covered": true,
+          "evidence_quote": "Final Total Cost: $81.60 USD"
+        }
+      ],
+      "unsupported_claims": [],
+      "failure_category": "prompt_defect",
+      "reason": "The assistant correctly calculated the costs based on the provided pricing formulas and correctly identified the delivery fee threshold.",
+      "deterministic": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "fact_token_recall": 0.4,
+        "numeric_fact_match": false,
+        "cited_filenames": [
+          "makerspace_pricing_and_sla.pdf",
+          "materials_inventory.csv"
+        ],
+        "hallucinated_citations": [],
+        "expected_source_retrieved": true,
+        "context_grounding_overlap": 0.76,
+        "word_count": 42,
+        "contract_compliant": true,
+        "violations": []
+      }
+    }
+  ],
+  "budget": {
+    "max_tokens": 500000,
+    "tokens_used": 238388,
+    "max_latency_sec": 1200.0,
+    "elapsed_sec": 1213.31,
+    "exhausted": true,
+    "reason": "Latency budget reached (1213.3s/1200.0s)"
+  },
+  "final_pass_rate": 0.85
+}

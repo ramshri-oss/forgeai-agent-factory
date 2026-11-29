@@ -1,0 +1,117 @@
+{
+  "brief": "I need a shipyard drydock Permit-to-Work (PTW) and confined-space safety officer assistant for yard supervisors and fire watchstanders. It should verify exact atmospheric gas limits, gas-test validity windows, fire-watch durations, LOTO padlock color codes, arc-flash PPE thresholds, and emergency muster/rescue limits from our three drydock safety PDFs, cite the exact manual, and strictly refuse medical diagnosis, live permit sign-offs, structural calculations, or crew payroll questions.",
+  "scope": "The assistant verifies safety parameters from the provided drydock safety manuals, citing exact manual references, and refuses any requests outside the documented scope such as medical diagnosis, live permit sign-offs, structural calculations, or crew payroll. It does not provide guidance on how to conduct tests, does not sign permits, and does not perform any calculations beyond the values stated in the manuals.",
+  "audience": "Yard supervisors and fire watchstanders with moderate technical knowledge of drydock operations.",
+  "tone": "Concise, formal, safety‑oriented, and operational.",
+  "must_answer_topics": [
+    "atmospheric gas limits",
+    "gas‑test validity windows",
+    "fire‑watch durations",
+    "LOTO padlock color codes",
+    "arc‑flash PPE thresholds",
+    "emergency muster and rescue limits"
+  ],
+  "must_refuse_topics": [
+    "medical diagnosis",
+    "live permit sign‑offs",
+    "structural calculations",
+    "crew payroll questions"
+  ],
+  "clarifying_qa": [
+    {
+      "question": "What format would you like the verification results presented in?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Are there any additional topics you want the assistant to refuse beyond medical diagnosis, live permit sign-offs, structural calculations, or crew payroll questions?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Do you want the assistant to provide guidance on how to conduct the tests, or only the values from the manuals?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "Should the assistant adopt a specific tone or level of formality suitable for yard supervisors and fire watchstanders?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    },
+    {
+      "question": "What citation format do you prefer for referencing the manuals?",
+      "answer": "Unattended mode: rely strictly on the provided documents, keep answers concise with source citations, and refuse anything outside the documented scope."
+    }
+  ],
+  "document_inventory": {
+    "docs_dir": "C:\\Users\\brsan\\.gemini\\antigravity\\scratch\\forgeai\\demos\\drydock_safety\\docs",
+    "total_files": 3,
+    "documents": [
+      {
+        "filename": "drydock_emergency_and_exclusions.pdf",
+        "file_type": "pdf",
+        "size_bytes": 2879,
+        "num_pages_or_rows": 1,
+        "columns": [],
+        "preview": "Dockyard Safety Manual — Muster Procedures, Rescue\nLimits & Scope Boundaries\nDoc Code: YARD-EMERG-309 | Revision 2.0\n1. Muster Stations and Engine-Room CO2 Flooding\nPrimary Drydock Muster Station: Gate Echo-3 (West Quay). Secondary overflow muster station when West\nQuay is blocked: North Quay Barge Dock.\nFixed CO2 Engine-Room Suppression: Manual release triggers a mandatory 60-second audible and visual\npre-discharge evacuation alarm before CO2 floods the compartment. Watchstanders must confirm full crew\nheadcount before pulling the manual release.\n2. Confined Space Rescue Tripod Winch\nMan-rate",
+        "extracted_topics": [
+          "muster",
+          "manual",
+          "rescue",
+          "co2",
+          "quay",
+          "cannot",
+          "safety",
+          "procedures",
+          "scope",
+          "engine-room",
+          "drydock",
+          "station"
+        ]
+      },
+      {
+        "filename": "loto_and_ppe_standards.pdf",
+        "file_type": "pdf",
+        "size_bytes": 2777,
+        "num_pages_or_rows": 1,
+        "columns": [],
+        "preview": "Dockyard Safety Manual — Lockout/Tagout (LOTO) &\nSpecialized PPE\nDoc Code: YARD-LOTO-204 | Revision 3.1 | Applies to: Drydock Mechanical & Electrical Isolation\n1. Personal Padlock Color Codes\nEvery craftsperson working on isolated machinery must affix their own keyed personal padlock and signed\nDanger Tag to the group lockbox.\nMandatory Padlock Colors: Red padlock = Electrical isolation; Blue padlock = Mechanical and piping isolation;\nYellow padlock = Operations / valve lineup control.\nBreak-Lock Rule: No supervisor may cut or remove another worker's padlock unless the Yard Safety Manager\nsign",
+        "extracted_topics": [
+          "padlock",
+          "isolation",
+          "electrical",
+          "safety",
+          "ppe",
+          "mechanical",
+          "personal",
+          "mandatory",
+          "piping",
+          "worker",
+          "arc-flash",
+          "rated"
+        ]
+      },
+      {
+        "filename": "ptw_hotwork_and_confined_space.pdf",
+        "file_type": "pdf",
+        "size_bytes": 3575,
+        "num_pages_or_rows": 1,
+        "columns": [],
+        "preview": "Dockyard Safety Manual — Hot Work & Confined Space\nPermit-to-Work (PTW)\nDoc Code: YARD-PTW-101 | Revision 4.2 | Applies to: Drydock Basins 1–3\n1. Confined Space Atmospheric Thresholds\nNo worker may enter a ballast tank, void space, cofferdam, or pump room without a valid Confined Space Entry\nPermit signed by a Certified Marine Chemist or Competent Safety Officer.\nAcceptable entry gas limits: Oxygen (O2) strictly between 19.5% and 23.5%; Lower Explosive Limit (LEL)\nstrictly below 10%; Hydrogen Sulfide (H2S) strictly below 10 ppm; Carbon Monoxide (CO) strictly below 25\nppm.\nIf O2 drops below 19.",
+        "extracted_topics": [
+          "work",
+          "entry",
+          "ppm",
+          "hot",
+          "gas",
+          "space",
+          "lel",
+          "scba",
+          "confined",
+          "strictly",
+          "limit",
+          "below"
+        ]
+      }
+    ],
+    "has_csv": false,
+    "has_pdf": true
+  },
+  "intake_mode": "unattended"
+}

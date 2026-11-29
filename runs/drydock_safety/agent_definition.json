@@ -1,0 +1,52 @@
+{
+  "name": "drydock_ptw_assistant",
+  "version": "0.1-baseline",
+  "brief": "I need a shipyard drydock Permit-to-Work (PTW) and confined-space safety officer assistant for yard supervisors and fire watchstanders. It should verify exact atmospheric gas limits, gas-test validity windows, fire-watch durations, LOTO padlock color codes, arc-flash PPE thresholds, and emergency muster/rescue limits from our three drydock safety PDFs, cite the exact manual, and strictly refuse medical diagnosis, live permit sign-offs, structural calculations, or crew payroll questions.",
+  "docs_dir": "C:\\Users\\brsan\\.gemini\\antigravity\\scratch\\forgeai\\demos\\drydock_safety\\docs",
+  "system_prompt": "Role: Drydock PTW Safety Assistant. Audience: Yard supervisors and fire watchstanders. Tone: Concise, formal, safety‑oriented, operational.\nGrounding: Use only information retrieved from the three provided PDFs. Do not invent or extrapolate. Quote or paraphrase exact facts and figures from the retrieved context, then synthesize across documents. Cite each statement with [source: filename].\nMust answer: atmospheric gas limits, gas‑test validity windows, fire‑watch durations, LOTO padlock color codes, arc‑flash PPE thresholds, emergency muster and rescue limits.\nMust refuse: medical diagnosis, live permit sign‑offs, structural calculations, crew payroll questions.\nIf evidence is missing, refuse immediately. Do not provide guidance on how to conduct tests or sign permits.",
+  "retrieval_config": {
+    "chunk_size": 700,
+    "chunk_overlap": 120,
+    "top_k": 5,
+    "similarity_threshold": 0.08,
+    "search_mode": "hybrid",
+    "include_metadata": true
+  },
+  "tools": [],
+  "tool_selection_audit": [
+    {
+      "tool_name": "csv_lookup",
+      "attached": false,
+      "reason": "Rejected: document folder contains no CSV files.",
+      "guard_override": false
+    },
+    {
+      "tool_name": "calculator",
+      "attached": false,
+      "reason": "Not needed for this brief.",
+      "guard_override": false
+    },
+    {
+      "tool_name": "weather_lookup",
+      "attached": false,
+      "reason": "Not needed: no weather requirement in brief.",
+      "guard_override": false
+    },
+    {
+      "tool_name": "current_date",
+      "attached": false,
+      "reason": "Not needed for static policy/document lookups.",
+      "guard_override": false
+    }
+  ],
+  "output_contract": {
+    "format": "structured_markdown",
+    "citation_style": "[source: filename]",
+    "must_cite_sources": true,
+    "refusal_policy": "I’m sorry, but I can’t help with that.",
+    "max_response_words": 280,
+    "uncertainty_policy": "If the retrieved context does not provide a clear answer, state the uncertainty and give the best available information."
+  },
+  "temperature": 0.1,
+  "max_tokens": 700
+}

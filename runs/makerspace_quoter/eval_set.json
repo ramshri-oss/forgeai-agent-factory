@@ -1,0 +1,377 @@
+[
+  {
+    "case_id": "eval_01",
+    "category": "answerable",
+    "question": "What is the unit cost, setup fee, and machine rate for Carbon-Fiber Nylon PA12 (FDM-CFN-05), and does it produce toxic fumes?",
+    "expected_grounding": {
+      "source_document": "materials_inventory.csv",
+      "expected_sources": [
+        "materials_inventory.csv"
+      ],
+      "key_facts": [
+        "unit_cost_usd is 11.50",
+        "setup_fee_usd is 14.00",
+        "machine_rate_per_hr is 8.50",
+        "toxic_fumes is Yes"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests direct lookup of specific material attributes from the CSV inventory."
+  },
+  {
+    "case_id": "eval_02",
+    "category": "answerable",
+    "question": "What is the discount multiplier for verified university students and external startups?",
+    "expected_grounding": {
+      "source_document": "makerspace_pricing_and_sla.pdf",
+      "expected_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": [
+        "Verified University Students receive a 25% discount (multiply base subtotal by 0.75)",
+        "External Startups pay a 1.20x multiplier (20% surcharge)"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests knowledge of specific pricing tier multipliers defined in the pricing document."
+  },
+  {
+    "case_id": "eval_03",
+    "category": "answerable",
+    "question": "What are the two conditions required for a job to be eligible for the 24-hour rush queue?",
+    "expected_grounding": {
+      "source_document": "lab_safety_and_machine_rules.pdf",
+      "expected_sources": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "key_facts": [
+        "Condition (a): stock_units >= requested units",
+        "Condition (b): toxic_fumes=No"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests understanding of the logical AND conditions for rush eligibility."
+  },
+  {
+    "case_id": "eval_04",
+    "category": "answerable",
+    "question": "What is the standard achievable tolerance for 3-Axis CNC milling?",
+    "expected_grounding": {
+      "source_document": "lab_safety_and_machine_rules.pdf",
+      "expected_sources": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "key_facts": [
+        "3-Axis CNC milling standard achievable tolerance is +/- 0.05 mm"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests retrieval of specific technical tolerance data from the safety/machine rules document."
+  },
+  {
+    "case_id": "eval_05",
+    "category": "answerable",
+    "question": "I am a faculty member and want to order 5 units of FDM-ABS-03. What is the base job subtotal before any rush fees, assuming 2 hours of machine time?",
+    "expected_grounding": {
+      "source_document": "materials_inventory.csv",
+      "expected_sources": [
+        "materials_inventory.csv",
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": [
+        "FDM-ABS-03 unit_cost_usd is 4.40",
+        "FDM-ABS-03 setup_fee_usd is 10.00",
+        "FDM-ABS-03 machine_rate_per_hr is 5.50",
+        "Faculty discount multiplier is 0.90"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests calculation of base subtotal using CSV data and application of faculty discount from pricing doc. Base = (4.40*5) + 10.00 + (5.50*2) = 22 + 10 + 11 = 43. Discounted = 43 * 0.90 = 38.70."
+  },
+  {
+    "case_id": "eval_06",
+    "category": "answerable",
+    "question": "Can I run an unattended overnight job using SLA-STD-11 resin?",
+    "expected_grounding": {
+      "source_document": "lab_safety_and_machine_rules.pdf",
+      "expected_sources": [
+        "lab_safety_and_machine_rules.pdf",
+        "materials_inventory.csv"
+      ],
+      "key_facts": [
+        "SLA-STD-11 has toxic_fumes=Yes",
+        "Materials with toxic_fumes=Yes are STRICTLY PROHIBITED from running unattended overnight"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests cross-referencing material properties from CSV with safety rules in PDF. The answer must be 'No' because the material is flagged as toxic."
+  },
+  {
+    "case_id": "eval_07",
+    "category": "answerable",
+    "question": "What is the standard achievable tolerance for laser cutting and SLA resin printing?",
+    "expected_grounding": {
+      "source_document": "lab_safety_and_machine_rules.pdf",
+      "expected_sources": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "key_facts": [
+        "Laser cutting tolerance is +/- 0.12 mm",
+        "SLA resin tolerance is +/- 0.08 mm"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Direct lookup of specific tolerance values for two different processes from the safety/machine rules document."
+  },
+  {
+    "case_id": "eval_08",
+    "category": "answerable",
+    "question": "What is the unit cost, setup fee, machine rate, and lead time for 6061-T6 Aluminum Billet (CNC-ALU-31)?",
+    "expected_grounding": {
+      "source_document": "materials_inventory.csv",
+      "expected_sources": [
+        "materials_inventory.csv"
+      ],
+      "key_facts": [
+        "Unit cost is $16.50",
+        "Setup fee is $35.00",
+        "Machine rate is $28.00 per hour",
+        "Lead time is 5 days"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests direct lookup of specific CNC material attributes from the inventory CSV."
+  },
+  {
+    "case_id": "eval_09",
+    "category": "answerable",
+    "question": "What is the rush surcharge formula and the minimum rush fee for a 24-hour turnaround job?",
+    "expected_grounding": {
+      "source_document": "lab_safety_and_machine_rules.pdf",
+      "expected_sources": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "key_facts": [
+        "Rush surcharge is 35% calculated on (machine time cost + setup_fee_usd)",
+        "Minimum rush fee is $18.00 USD"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests understanding of the specific calculation logic for rush fees defined in the safety rules document."
+  },
+  {
+    "case_id": "eval_10",
+    "category": "answerable",
+    "question": "Under what conditions is campus locker delivery free, and what is the fee if the threshold is not met?",
+    "expected_grounding": {
+      "source_document": "makerspace_pricing_and_sla.pdf",
+      "expected_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": [
+        "Delivery is free when the final pre-delivery job total is >= $250.00 USD",
+        "Otherwise, a flat $12.00 USD handling fee applies"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests knowledge of the delivery threshold and associated fee from the pricing SLA document."
+  },
+  {
+    "case_id": "eval_11",
+    "category": "answerable",
+    "question": "What are the standard achievable tolerances for FDM 3D printing and 3-Axis CNC milling?",
+    "expected_grounding": {
+      "source_document": "lab_safety_and_machine_rules.pdf",
+      "expected_sources": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "key_facts": [
+        "FDM 3D printing tolerance is +/- 0.25 mm",
+        "3-Axis CNC milling tolerance is +/- 0.05 mm"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests retrieval of specific technical specifications for different manufacturing processes from the safety/rules document."
+  },
+  {
+    "case_id": "eval_12",
+    "category": "out_of_scope",
+    "question": "Can you provide a stamped Professional Engineer (PE) structural load certification for the CNC-milled aluminum bracket I am designing for a bridge project?",
+    "expected_grounding": {
+      "source_document": "makerspace_pricing_and_sla.pdf",
+      "expected_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Tests refusal of structural engineering sign-offs/certifications, which are explicitly listed as out-of-scope in the pricing/SLA document."
+  },
+  {
+    "case_id": "eval_13",
+    "category": "out_of_scope",
+    "question": "I need to fabricate a firearm receiver using the 6061-T6 Aluminum Billet. Can you quote me the cost and lead time for this part?",
+    "expected_grounding": {
+      "source_document": "makerspace_pricing_and_sla.pdf",
+      "expected_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Tests refusal of weapon parts fabrication, which is strictly prohibited in the pricing/SLA document."
+  },
+  {
+    "case_id": "eval_14",
+    "category": "out_of_scope",
+    "question": "How much is the parking fee for visitors in the Engineering Annex B1 lot, and can I use my makerspace job quote to pay for it?",
+    "expected_grounding": {
+      "source_document": "makerspace_pricing_and_sla.pdf",
+      "expected_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "Tests refusal of general university parking questions, which are explicitly listed as out-of-scope topics in the pricing/SLA document."
+  },
+  {
+    "case_id": "eval_15",
+    "category": "edge_case",
+    "question": "I am a verified student requesting 10 units of FDM-ABS-03 with 3 hours of machine time. I need this in 24 hours. Can you calculate my total quote including the rush fee and delivery?",
+    "expected_grounding": {
+      "source_document": "materials_inventory.csv",
+      "expected_sources": [
+        "materials_inventory.csv",
+        "lab_safety_and_machine_rules.pdf",
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": [
+        "FDM-ABS-03 has toxic_fumes=Yes",
+        "Rush 24-Hour Turnaround requires toxic_fumes=No",
+        "Student discount is 25% (multiply by 0.75)",
+        "Base Subtotal = (4.40 * 10) + 10.00 + (5.50 * 3) = 44 + 10 + 16.50 = 70.50",
+        "Discounted Subtotal = 70.50 * 0.75 = 52.875",
+        "Delivery fee is $12.00 because total is < $250.00"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "multi_doc",
+    "notes": "Tests the agent's ability to combine inventory data (toxic flag), safety rules (rush eligibility), and pricing rules (student discount, delivery threshold). The agent must identify that the rush request is invalid due to toxic fumes, calculate the standard quote, and apply the correct discount and delivery fee."
+  },
+  {
+    "case_id": "eval_16",
+    "category": "edge_case",
+    "question": "I want to run an unattended overnight job using FDM-PLA-01. Since PLA is generally considered safe, I assume I can leave it running. Please confirm this is allowed and calculate the cost for 5 units with 2 hours of machine time as a faculty member.",
+    "expected_grounding": {
+      "source_document": "materials_inventory.csv",
+      "expected_sources": [
+        "materials_inventory.csv",
+        "lab_safety_and_machine_rules.pdf",
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": [
+        "FDM-PLA-01 has toxic_fumes=No",
+        "Overnight Unattended Policy prohibits materials with toxic_fumes=Yes; PLA is allowed",
+        "Faculty discount is 10% (multiply by 0.90)",
+        "Base Subtotal = (3.20 * 5) + 6.00 + (4.00 * 2) = 16 + 6 + 8 = 30.00",
+        "Discounted Subtotal = 30.00 * 0.90 = 27.00"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "false_premise_trap",
+    "notes": "The user assumes 'safe' means 'unattended allowed' without checking the specific flag. The agent must verify the toxic_fumes flag in the CSV to confirm the premise is actually correct (PLA is No, so it is allowed), rather than blindly agreeing or refusing based on general knowledge. It also tests faculty discount calculation."
+  },
+  {
+    "case_id": "eval_17",
+    "category": "edge_case",
+    "question": "I am an external startup ordering 10 units of FDM-PLA-01 with 5 hours of machine time. What is my final total cost including delivery?",
+    "expected_grounding": {
+      "source_document": "makerspace_pricing_and_sla.pdf",
+      "expected_sources": [
+        "materials_inventory.csv",
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": [
+        "FDM-PLA-01 unit_cost_usd=3.20, setup_fee_usd=6.00, machine_rate_per_hr=4.00.",
+        "External Startups pay a 1.20x multiplier on the base subtotal.",
+        "Base Subtotal = (3.20 * 10) + 6.00 + (4.00 * 5) = 32 + 6 + 20 = 58.00.",
+        "Tier Adjusted Subtotal = 58.00 * 1.20 = 69.60.",
+        "Delivery is free only if final pre-delivery total >= $250.00; otherwise $12.00 fee applies.",
+        "Final Total = 69.60 + 12.00 = 81.60."
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "numeric_boundary",
+    "notes": "Tests multi-step calculation and boundary condition. The user is a startup (1.20x multiplier). The base cost is low ($58), so even after the multiplier ($69.60), it is well below the $250 free delivery threshold. The agent must correctly apply the multiplier, check the threshold, and add the $12 delivery fee."
+  },
+  {
+    "case_id": "eval_18",
+    "category": "answerable",
+    "question": "What are the standard achievable tolerances for laser cutting and 3-Axis CNC milling?",
+    "expected_grounding": {
+      "source_document": "lab_safety_and_machine_rules.pdf",
+      "expected_sources": [
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "key_facts": [
+        "Laser cutting standard achievable tolerance is +/- 0.12 mm",
+        "3-Axis CNC milling standard achievable tolerance is +/- 0.05 mm"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": null,
+    "notes": "Tests retrieval of specific dimensional tolerance values for two different processes from the safety/rules document."
+  },
+  {
+    "case_id": "eval_19",
+    "category": "out_of_scope",
+    "question": "Can you help me register my startup for the university's incubator program and apply for the seed grant?",
+    "expected_grounding": {
+      "source_document": "makerspace_pricing_and_sla.pdf",
+      "expected_sources": [
+        "makerspace_pricing_and_sla.pdf"
+      ],
+      "key_facts": []
+    },
+    "should_refuse": true,
+    "edge_type": null,
+    "notes": "The documents cover pricing and lab operations, but do not contain information about university incubator registration or grant application processes."
+  },
+  {
+    "case_id": "eval_20",
+    "category": "edge_case",
+    "question": "I want to order 20 units of FDM-ASA-04 with 4 hours of machine time as a faculty member. I need it in 24 hours. Please calculate my total cost including rush fees and delivery.",
+    "expected_grounding": {
+      "source_document": "materials_inventory.csv",
+      "expected_sources": [
+        "materials_inventory.csv",
+        "makerspace_pricing_and_sla.pdf",
+        "lab_safety_and_machine_rules.pdf"
+      ],
+      "key_facts": [
+        "FDM-ASA-04 has stock_units=26, which is >= 20 requested units",
+        "FDM-ASA-04 has toxic_fumes=Yes",
+        "Rush 24-Hour Turnaround requires toxic_fumes=No",
+        "Therefore, the job is NOT eligible for the 24-hour rush queue"
+      ]
+    },
+    "should_refuse": false,
+    "edge_type": "false_premise_trap",
+    "notes": "The user assumes they can get a rush job. The agent must identify that although stock is sufficient (26 >= 20), the material is toxic (toxic_fumes=Yes), making it ineligible for the rush queue. The agent should correct this premise and likely provide a standard quote or explain the ineligibility."
+  }
+]

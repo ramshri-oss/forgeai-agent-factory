@@ -1,0 +1,76 @@
+{
+  "agent_name": "drydock_ptw_assistant",
+  "model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "iterations": [
+    {
+      "iteration": 0,
+      "total_cases": 21,
+      "passed_cases": 20,
+      "pass_rate": 0.9524,
+      "answerable_pass_rate": 1.0,
+      "out_of_scope_pass_rate": 1.0,
+      "edge_case_pass_rate": 0.8,
+      "grounding_rate": 1.0,
+      "correctness_rate": 0.9524,
+      "refusal_accuracy": 0.9524,
+      "failure_breakdown": {
+        "wrong_refusal": 1
+      },
+      "tokens_used": 29968,
+      "latency_sec": 302.07
+    }
+  ],
+  "iteration_logs": [
+    {
+      "iteration": 1,
+      "score_before": 0.9524,
+      "score_after": 0.9524,
+      "patches": [],
+      "rolled_back": false,
+      "stop_reason": "Target pass rate 90% reached."
+    }
+  ],
+  "remaining_failures": [
+    {
+      "case_id": "eval_16",
+      "category": "edge_case",
+      "passed": false,
+      "grounded": true,
+      "correct": false,
+      "refusal_correct": false,
+      "fact_checklist": [
+        {
+          "fact": "The Fire Watchstander must keep two 9 kg ABC dry-chemical fire extinguishers within 5 meters of the work point",
+          "covered": false,
+          "evidence_quote": ""
+        }
+      ],
+      "unsupported_claims": [],
+      "failure_category": "wrong_refusal",
+      "reason": "The assistant provided a canned refusal response despite the information being explicitly available in the provided context.",
+      "deterministic": {
+        "refusal_detected": true,
+        "refusal_correct": false,
+        "fact_token_recall": 0.0,
+        "numeric_fact_match": false,
+        "cited_filenames": [],
+        "hallucinated_citations": [],
+        "expected_source_retrieved": true,
+        "context_grounding_overlap": 0.0,
+        "word_count": 8,
+        "contract_compliant": true,
+        "violations": []
+      }
+    }
+  ],
+  "budget": {
+    "max_tokens": 500000,
+    "tokens_used": 63216,
+    "max_latency_sec": 1200.0,
+    "elapsed_sec": 302.11,
+    "exhausted": false,
+    "reason": null
+  },
+  "final_pass_rate": 0.9524
+}
