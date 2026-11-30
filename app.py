@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 from pathlib import Path
 from typing import List
@@ -22,8 +23,16 @@ DEMOS_DIR = ROOT / "demos"
 RUNS_DIR = ROOT / "runs"
 
 load_env(ROOT / ".env")
-
 st.set_page_config(page_title="ForgeAI — Agent Factory", layout="wide")
+
+for _secret_key in ("OPENAI_API_KEY", "OPENAI_BASE_URL", "FORGEAI_MODEL", "FORGEAI_JUDGE_MODEL"):
+    if not os.getenv(_secret_key):
+        try:
+            if _secret_key in st.secrets:
+                os.environ[_secret_key] = str(st.secrets[_secret_key]).strip()
+        except Exception:
+            pass
+
 st.title("ForgeAI — The Agent That Builds Agents")
 st.caption("Build, ground-check, tournament-test, optimize, and chat with grounded RAG + tool agents.")
 
@@ -40,11 +49,13 @@ with st.sidebar:
 
 
 def _make_config() -> ForgeConfig:
+    clean_model = model_name.strip()
+    clean_judge = (judge_model or model_name).strip()
     return ForgeConfig(
-        api_key=api_key,
-        base_url=base_url,
-        model=model_name,
-        judge_model=judge_model or model_name,
+        api_key=api_key.strip(),
+        base_url=base_url.strip(),
+        model=clean_model,
+        judge_model=clean_judge,
         max_tokens_budget=int(max_tokens),
         max_latency_sec=float(max_latency),
     )
@@ -202,7 +213,8 @@ with tab_chat:
                                     st.code(f"{tc.tool_name}({tc.arguments}) -> {tc.output}")
                     history.append({"role": "assistant", "content": res.answer})
                 except Exception as exc:
-                    st.error(str(exc))
+                    body = getattr(exc, "body", None)
+                    st.error(f"{type(exc).__name__}: {exc}" + (f"\n\nDetails: {body}" if body else ""))
 
 with tab_stretch:
     st.subheader("Regression Mode & Factory vs Human Baseline")
@@ -222,7 +234,8 @@ with tab_stretch:
                     reg = run_regression_check(target_run, Path(upd_docs), llm, cfg, output_dir=target_run)
                     st.markdown(reg["report_markdown"])
                 except Exception as exc:
-                    st.error(str(exc))
+                    body = getattr(exc, "body", None)
+                    st.error(f"{type(exc).__name__}: {exc}" + (f"\n\nDetails: {body}" if body else ""))
         with c2:
             st.markdown("### Factory vs Human Baseline")
             base_path = st.text_input("Human Baseline JSON", value=str(DEMOS_DIR / "drydock_safety" / "human_baseline_agent.json"))
@@ -233,4 +246,5 @@ with tab_stretch:
                     cmp_res = compare_factory_vs_baseline(target_run, Path(base_path), llm, cfg, output_dir=target_run)
                     st.markdown(cmp_res["report_markdown"])
                 except Exception as exc:
-                    st.error(str(exc))
+                    body = getattr(exc, "body", None)
+                    st.error(f"{type(exc).__name__}: {exc}" + (f"\n\nDetails: {body}" if body else ""))
